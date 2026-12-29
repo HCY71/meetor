@@ -9,7 +9,7 @@ import {
     Field,
 } from "@chakra-ui/react"
 import useDate from "@/hooks/useDate"
-import { getDate, isToday, isPast, addDays, formatISO } from "date-fns"
+import { getDate, isToday, isPast, isSameMonth, addDays, formatISO } from "date-fns"
 import { FaPlay } from 'react-icons/fa'
 import { FieldArray, useFormikContext } from "formik"
 import { toast } from "react-hot-toast"
@@ -27,9 +27,11 @@ const CALENDAR_COLUMNS = {
     columnGap: '2px',
 }
 
+const DAYS_IN_FIVE_WEEKS = 35
+const DAYS_IN_SIX_WEEKS = 42
+
 const Dates = () => {
     const [ dates, setDates ] = useState([])
-    const [ size, setSize ] = useState(new Array(35).fill(0))
     const { values, errors, touched, setFieldValue } = useFormikContext()
     const { currentDate, generateCalendar, monthControls } = useDate()
 
@@ -43,10 +45,14 @@ const Dates = () => {
 
     useEffect(() => {
         if (currentDate.startOfMonth) {
-            const result = size.map((s, index) => generateCalendar(currentDate.startOfMonth, index, configs.weekStartsOn))
+            // Most months fit in five weeks. A sixth is shown only when the month reaches it.
+            const startOfSixthWeek = generateCalendar(currentDate.startOfMonth, DAYS_IN_FIVE_WEEKS, configs.weekStartsOn)
+            const hasSixthWeek = isSameMonth(startOfSixthWeek, currentDate.startOfMonth)
+            const shownDays = hasSixthWeek ? DAYS_IN_SIX_WEEKS : DAYS_IN_FIVE_WEEKS
+            const result = Array.from({ length: shownDays }, (_, index) => generateCalendar(currentDate.startOfMonth, index, configs.weekStartsOn))
             setDates(result)
         }
-    }, [ currentDate.startOfMonth, size, generateCalendar, configs.weekStartsOn ])
+    }, [ currentDate.startOfMonth, generateCalendar, configs.weekStartsOn ])
 
     useEffect(() => {
         setFieldValue('dates', selectedDates)
@@ -128,7 +134,7 @@ const Dates = () => {
                 ) }
             </Grid>
             <Field.Root invalid={ Boolean(errors.dates && touched.dates) }>
-                <Grid { ...CALENDAR_COLUMNS } gridTemplateRows='repeat(5,1fr)' rowGap='2px'>
+                <Grid { ...CALENDAR_COLUMNS } gridAutoRows='1fr' rowGap='2px'>
                     <FieldArray
                         name="dates"
                         render={ () => (

@@ -21,7 +21,8 @@ const useDate = () => {
 
     const generateCalendar = useCallback((today, addOn, startOn) => {
         const startOfWeekday = getDay(startOfMonth(today))
-        const result = addDays(today, addOn - startOfWeekday + startOn)
+        const daysBeforeMonth = (startOfWeekday - startOn + 7) % 7
+        const result = addDays(today, addOn - daysBeforeMonth)
         return result
     }, [])
     const isCurrentMonth = (date) => {
