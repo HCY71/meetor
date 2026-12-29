@@ -51,7 +51,7 @@ const HomePageSkeleton = () => (
             <EventCountSkeleton />
         </VStack>
 
-        <VStack aria-hidden w='520px' maxW='100%' mt={ { base: '5', md: '10' } } gap={ { base: '5', md: '10' } }>
+        <VStack aria-hidden w='520px' maxW='100%' mt={ { base: '5', md: '10' } } gap={ { base: '6', md: '10' } }>
             <SkeletonStep labelWidth='40%'>
                 <Skeleton w='100%' h='12' />
             </SkeletonStep>
@@ -67,7 +67,7 @@ const HomePageSkeleton = () => (
             <SkeletonStep labelWidth='50%'>
                 <Skeleton alignSelf='center' w='81%' h='3.5' borderRadius='full' cornerShape='round' />
             </SkeletonStep>
-            <SkeletonStep labelWidth='25%' mt={ { base: '5', md: '10' } }>
+            <SkeletonStep labelWidth='25%' mt='10'>
                 <Skeleton w='100%' h='12' />
             </SkeletonStep>
             <Skeleton w='5.5rem' h='9' mt='10' />
@@ -90,7 +90,7 @@ export const EventPageSkeleton = () => (
         }
         actions={ <><SkeletonCircle size='10' cornerShape='round' /><SkeletonCircle size='10' cornerShape='round' /></> }
     >
-        <SkeletonStep aria-hidden labelWidth='38%' mt='3' gap='1.5'>
+        <SkeletonStep aria-hidden labelWidth='38%' mt='3' mb={ { base: '3', md: '4' } } gap='1.5'>
             <HStack w='100%' gap='2'>
                 <Skeleton flex='1' h='9' />
                 <Skeleton w='5.5rem' h='9' />

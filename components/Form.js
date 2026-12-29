@@ -98,7 +98,7 @@ const ToastError = () => {
 }
 const Steps = () => {
     return (
-        <VStack w='520px' mt={ { base: '5', md: '10' } } gap={ { base: 5, md: 10 } } maxW='100%'>
+        <VStack w='520px' mt={ { base: '5', md: '10' } } gap={ { base: 6, md: 10 } } maxW='100%'>
             <First />
             <Second />
             <Third />
@@ -193,7 +193,8 @@ const Third = () => {
                             </Slider.Control>
                         </Slider.Root>
                     </Center>
-                    <Field.ErrorText mt={ 8 }>
+                    { /* clears the hours drawn under the thumbs */ }
+                    <Field.ErrorText mt='10'>
                         { errors.range }
                     </Field.ErrorText>
                 </Field.Root>
@@ -218,7 +219,7 @@ const Forth = () => {
     // if all day mode, skip this step
     if (values.allDay) return null
     return (
-        <Step step={ 4 } title={ context.home.input.timezone } mt={ { base: 5, md: 10 } }>
+        <Step step={ 4 } title={ context.home.input.timezone } mt='10'>
             <CustomSelect
                 id='timezone'
                 label={ context.home.input.timezone }

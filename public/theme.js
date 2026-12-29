@@ -230,16 +230,19 @@ const config = defineConfig({
             },
         },
         slotRecipes: {
-            // v2's FormControl had no gap and set its error text at 14px with
-            // 8px above it; v3's Field spaces its parts and drops to 12px
+            // v2's FormControl had no gap; v3's Field spaces its parts. The error
+            // text hangs in the space below the field, so it never moves the page
             field: {
                 base: {
                     root: {
                         gap: '0',
                     },
                     errorText: {
-                        mt: '2',
-                        textStyle: 'sm',
+                        position: 'absolute',
+                        top: '100%',
+                        insetStart: '0',
+                        mt: '1',
+                        textStyle: { base: 'xs', md: 'sm' },
                     },
                 },
             },

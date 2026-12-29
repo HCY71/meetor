@@ -12,6 +12,7 @@ const CustomInput = forwardRef(({ id, placeholder, onChange, ...props }, ref) =>
             fontSize='1rem'
             size='lg'
             borderColor='border.subtle'
+            _invalid={ { borderColor: 'border.error' } }
             // The explicit border colour above outranks the recipe's focus colour,
             // so the focused state is restated here: v2 turned the border ink and
             // doubled it with a 1px ring, on any focus rather than only keyboard focus

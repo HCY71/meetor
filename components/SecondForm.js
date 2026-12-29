@@ -58,6 +58,7 @@ const First = ({ inputRef, openModal }) => {
             step={ 1 }
             title={ context.event.input.name }
             mt='3'
+            mb={ { base: '3', md: '4' } }
             gap='1.5'
         >
             <Formik
