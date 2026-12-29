@@ -8,8 +8,9 @@ const TimezoneContext = createContext(initialValue)
 export const useTimezone = () => useContext(TimezoneContext)
 // Timezone Provider Component
 export const TimezoneProvider = ({ children }) => {
-    // Initialize timezone with browser's default
-    const [ timezone, setTimezone ] = useLocalStorage('meetor_timezone', initialValue)
+    // Initialize timezone with browser's default. Not stored as meetor_timezone, because
+    // all-day events used to leave UTC there for every visitor who opened one.
+    const [ timezone, setTimezone ] = useLocalStorage('meetor_viewer_timezone', initialValue)
 
     // Update timezone and save to local storage
     const updateTimezone = (newTimezone) => {

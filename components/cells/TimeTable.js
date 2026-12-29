@@ -469,7 +469,9 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
   const { eventId } = useParams();
   const { POST_USER_TIME, subscribeToEventUsers } = useSupabase();
   const [responses, setResponses] = useState(event.users);
-  const { timezone, updateTimezone } = useTimezone();
+  const { timezone: chosenTimezone, updateTimezone } = useTimezone();
+  // An all-day event has no hours to convert, so it always stays in its own timezone
+  const timezone = event.allDay ? event.timezone : chosenTimezone;
   const { configs } = useConfigs();
   const { context } = useLang();
   const { colorMode } = useColorMode();
@@ -676,14 +678,11 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
   }, [event, user, savedResponse, selectableTimeSet]);
 
   useEffect(() => {
-    if (event.allDay) {
-      updateTimezoneRef.current(event.timezone);
-      return;
-    }
+    if (event.allDay) return;
 
     const savedTimezone = savedResponse?.timezone;
     if (savedTimezone) updateTimezoneRef.current(savedTimezone);
-  }, [event.allDay, event.timezone, savedResponse]);
+  }, [event.allDay, savedResponse]);
 
   useEffect(() => subscribeToEventUsers(eventId, setResponses), [subscribeToEventUsers, eventId]);
 
