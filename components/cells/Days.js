@@ -9,12 +9,12 @@ import { useConfigs } from "@/context/ConfigsContext"
 
 
 const Days = () => {
-    const { values, errors, touched, setFieldValue } = useFormikContext()
+    const { values, initialValues, errors, touched, setFieldValue } = useFormikContext()
     const { today } = useToday()
     const { context } = useLang()
     const { configs } = useConfigs()
 
-    const [ selectedDays, setSelectedDays ] = useState([])
+    const [ selectedDays, setSelectedDays ] = useState(initialValues.days)
     const selectingMode = useRef(null)
     const dayOptions = Array.from({ length: 7 }, (_, i) => i)
 

@@ -32,13 +32,13 @@ const DAYS_IN_SIX_WEEKS = 42
 
 const Dates = () => {
     const [ dates, setDates ] = useState([])
-    const { values, errors, touched, setFieldValue } = useFormikContext()
-    const { currentDate, generateCalendar, monthControls } = useDate()
+    const { values, initialValues, errors, touched, setFieldValue } = useFormikContext()
+    const { currentDate, generateCalendar, monthControls } = useDate(initialValues.dates[ 0 ])
 
     const { context } = useLang()
     const { configs } = useConfigs()
 
-    const [ selectedDates, setSelectedDates ] = useState([])
+    const [ selectedDates, setSelectedDates ] = useState(initialValues.dates)
 
     const selectingMode = useRef(null)
     const selection = useRef({ start: null, end: null })

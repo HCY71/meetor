@@ -1,14 +1,22 @@
 import { useState, useEffect, useCallback } from 'react'
-import { format, getDay, getMonth, addDays, addMonths, startOfMonth } from 'date-fns'
+import { format, getDay, getMonth, addDays, addMonths, startOfMonth, differenceInCalendarMonths } from 'date-fns'
 
 import { zhTW } from 'date-fns/locale'
 import { useConfigs } from '@/context/ConfigsContext'
 
-const useDate = () => {
+// The same date as if the visitor had paged from today to the month of that date
+const getDateInMonthOf = (date) => {
+    const now = new Date()
+    if (!date) return now
+    return addMonths(now, differenceInCalendarMonths(date, now))
+}
+
+// The calendar opens on the month of firstDate, or on this month without one
+const useDate = (firstDate) => {
     const [ locale, setLocale ] = useState(null)
     const [ today, setToday ] = useState({})
     const [ currentDate, setCurrentDate ] = useState(() => {
-        const date = new Date()
+        const date = getDateInMonthOf(firstDate)
         return {
             date: date,
             month: getMonth(date),
@@ -61,10 +69,10 @@ const useDate = () => {
     }
 
     useEffect(() => {
-        const date = new Date()
+        const date = getDateInMonthOf(firstDate)
 
         setToday({
-            day: getDay(date),
+            day: getDay(new Date()),
         })
         setCurrentDate({
             date: date,
@@ -73,7 +81,7 @@ const useDate = () => {
             monthAndYear: format(date, 'MMMM yyyy', { locale: locale }),
         })
 
-    }, [ locale ])
+    }, [ locale, firstDate ])
 
     useEffect(() => {
         if (configs.lang === 'zh-tw') setLocale(zhTW)

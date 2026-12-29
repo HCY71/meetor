@@ -17,11 +17,13 @@ import ChakraSwitch from "./atoms/ChakraSwitch"
 import MutedButton from "./atoms/MutedButton"
 import { TagTemplate } from "./cells/Tabs"
 import { useFormikContext, Formik } from "formik"
+import { useSearchParams } from "next/navigation"
 
 import { compareAsc, formatISO } from "date-fns"
 
 import { displayTime } from "@/public/utils/timeFormat"
 import { formData } from "@/lib/initialValues"
+import { getPrefilledEvent } from "@/lib/prefilledEvent"
 import useSupabase from "@/hooks/useSupabase"
 import useDate from "@/hooks/useDate"
 import { toast } from "react-hot-toast"
@@ -32,6 +34,7 @@ import { useConfigs } from "@/context/ConfigsContext"
 const Form = () => {
     const { POST } = useSupabase()
     const { context } = useLang()
+    const searchParams = useSearchParams()
 
     const cleanupValues = (value) => {
         if (value.type === 'dates') {
@@ -62,7 +65,7 @@ const Form = () => {
     }
     return (
         <Formik
-            initialValues={ formData.initialValues }
+            initialValues={ getPrefilledEvent(searchParams) }
             validationSchema={ formData.validationSchema }
             onSubmit={ handleSubmit }
         >
@@ -108,7 +111,7 @@ const Steps = () => {
 }
 
 const First = () => {
-    const { errors, touched, handleChange } = useFormikContext()
+    const { initialValues, errors, touched, handleChange } = useFormikContext()
     const { context } = useLang()
     return (
         <Step step={ 1 } title={ context.home.input.name } htmlFor='name'>
@@ -116,6 +119,7 @@ const First = () => {
                 <CustomInput
                     id={ 'name' }
                     placeholder={ context.home.input.placeholder }
+                    defaultValue={ initialValues.name }
                     onChange={ handleChange }
                 />
                 <Field.ErrorText>
@@ -126,11 +130,12 @@ const First = () => {
     )
 }
 const Second = () => {
-    const { setFieldValue } = useFormikContext()
+    const { values, setFieldValue } = useFormikContext()
     const { context } = useLang()
     return (
         <Step step={ 2 } title={ context.home.input.chooseDates } >
             <CustomTabs
+                index={ values.type === 'dates' ? 0 : 1 }
                 onChange={ (index) => setFieldValue('type', index === 0 ? 'dates' : 'days') }
                 tab={ [ context.global.panel.dates, context.global.panel.days ] }
                 panel={ [ <Dates key='dates' />, <Days key='days' /> ] }
