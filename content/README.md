@@ -34,7 +34,7 @@ the rest of the app reads content from:
 | `notFound/`      | 404 page                                             |
 | `eventNotFound/` | Missing-event page                                   |
 | `global/`        | Buttons, settings, toasts, panel tabs, tips, updates |
-| `seo/`           | Page title, meta description, share image            |
+| `seo/`           | Site address, page titles, descriptions, share text  |
 | `author/`        | Author name, role, email, links on the about page    |
 
 ## How to edit

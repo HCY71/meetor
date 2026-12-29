@@ -18,6 +18,8 @@ import { seo } from '@/content'
 // language gets the default, which needs no attribute.
 const APPLY_SAVED_LANGUAGE = `try { document.documentElement.dataset.language = JSON.parse(localStorage.getItem('meetor_configs')).lang } catch {}`
 
+// The title and description are set by each page. This layout runs in the browser,
+// so it can't export metadata.
 export default function RootLayout({ children }) {
   useProgress()
 
@@ -43,9 +45,6 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#020408" media="(prefers-color-scheme: dark)" />
 
-        <title>{ seo.title }</title>
-        <meta name="description" content={ seo.description } />
-
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -53,6 +52,8 @@ export default function RootLayout({ children }) {
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#000000" />
         <meta name="msapplication-TileColor" content="#000" />
 
+        <meta property="og:title" content={ seo.shareTitle } />
+        <meta property="og:description" content={ seo.shareDescription } />
         <meta property="og:image" content={ seo.openGraphImage } />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
