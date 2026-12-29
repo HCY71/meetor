@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import {
     VStack,
     Slider,
@@ -35,6 +35,7 @@ const Form = () => {
     const { POST } = useSupabase()
     const { context } = useLang()
     const searchParams = useSearchParams()
+    const isCreatingRef = useRef(false)
 
     const cleanupValues = (value) => {
         if (value.type === 'dates') {
@@ -50,15 +51,24 @@ const Form = () => {
         if (value.allDay) value.timezone = 'UTC'
         return value
     }
-    const handleSubmit = (value) => {
-        toast.promise(
-            POST('events', cleanupValues(value)),
-            {
-                loading: context.global.toast.loading,
-                success: context.global.toast.success,
-                error: context.global.toast.error,
-            }
-        )
+    const handleSubmit = async (value) => {
+        // A second click would create the event twice. The first one keeps this locked
+        // after it succeeds, because the page of the new event still has to open.
+        if (isCreatingRef.current) return
+        isCreatingRef.current = true
+
+        try {
+            await toast.promise(
+                POST('events', cleanupValues(value)),
+                {
+                    loading: context.global.toast.loading,
+                    success: context.global.toast.success,
+                    error: context.global.toast.error,
+                }
+            )
+        } catch {
+            isCreatingRef.current = false
+        }
     }
     return (
         <Formik
