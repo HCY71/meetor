@@ -70,12 +70,6 @@ html.dark {
   }
 }
 
-.selection-area {
-  background: unset;
-  border: unset;
-  border-radius: 0.1em;
-}
-
 .container {
   user-select: none;
   min-width: 100%;
@@ -83,15 +77,6 @@ html.dark {
 .no-touch-action {
   touch-action: none;
 }
-
-.date-grid{
-  display: grid;
-  grid-template-rows:repeat(5,1fr);
-  grid-template-columns:repeat(7,1fr);
-  grid-row-gap: 2px;
-  grid-column-gap: 2px;
-}
-
 
 /* Make clicks pass-through */
 #nprogress {

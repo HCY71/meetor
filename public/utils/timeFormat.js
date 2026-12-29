@@ -50,10 +50,6 @@ const checkWeekStart = (days, startFrom) => {
     return daysStartFromMon
 }
 
-const getMonthAndDate = (date, lang) => {
-    return format(formatISO(date), 'MMM d', { locale: lang === 'zh-tw' ? zhTW : null })
-}
-
 const getTimeDistance = (event, currentDate, lang) => {
     return formatDistance(formatISO(event.created_at), currentDate.date, { locale: lang === 'zh-tw' ? zhTW : null })
 }
@@ -189,15 +185,6 @@ const combineDaysAndTime = (day, time, timezone, isAllDay, offsetDifference) => 
 
     return getDay(fullDate, { in: tz('UTC') }) + '-' + (getHours(fullDate, { in: tz('UTC') }) + getMinutes(fullDate, { in: tz('UTC') }) / 60)
 }
-const UTCTimeToLocalTime = (UTCTime, timezone, offsetDifference) => {
-    const delta = offsetDifference ?? getUTCOffsetDifference('UTC', timezone)
-    const fullDate = addMinutes(setDay(new Date('1999-11-24'), 0), UTCTime * 60 + delta * 60).toISOString()
-
-    return getHours(fullDate, { in: tz('UTC') }) + getMinutes(fullDate, { in: tz('UTC') }) / 60
-}
-const isDateSelectable = (truthTable, date) => {
-    return truthTable.includes(date)
-}
 
 // Functions for fallback to old data
 const convertDaysToIndex = (day) => {
@@ -207,7 +194,6 @@ const convertDaysToIndex = (day) => {
 
 export {
     displayTime,
-    getMonthAndDate,
     getUTCOffsetDifference,
     getLocalRange,
     getTimesFromRange,
@@ -216,13 +202,11 @@ export {
     adjustDaysToLocal,
     combineDateAndTime,
     combineDaysAndTime,
-    UTCTimeToLocalTime,
     displayDay,
     checkWeekStart,
     getFullDateAndTime,
     translateDay,
     isDateInRange,
-    isDateSelectable,
     reorderSunDay,
     convertDaysToIndex
 }

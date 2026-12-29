@@ -23,7 +23,6 @@ const globalSchema = {
     toast: {
         loading: "string",
         success: "string",
-        saved: "string",
         error: "string",
         linkCopied: "string",
         nameFirst: "string",
