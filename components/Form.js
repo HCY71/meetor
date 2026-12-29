@@ -15,6 +15,7 @@ import CustomTabs from "./cells/Tabs"
 import CustomInput from "./atoms/CustomInput"
 import CustomSelect from "./atoms/CustomSelect"
 import ChakraSwitch from "./atoms/ChakraSwitch"
+import MutedButton from "./atoms/MutedButton"
 import { TagTemplate } from "./cells/Tabs"
 import { useFormikContext, Formik } from "formik"
 
@@ -224,15 +225,7 @@ const Forth = () => {
                 onChange={ (timezone) => setFieldValue('timezone', timezone) }
                 value={ values.timezone }
             />
-            <Center
-                fontSize='0.75rem'
-                fontWeight='medium'
-                color='ink.muted'
-                borderColor='ink.muted'
-                cursor='pointer'
-                p={ '4px 8px' }
-                border='solid 1px'
-                borderRadius='md'
+            <MutedButton
                 onClick={ handleReset }
                 visibility={ values.timezone === userTimezone ? 'hidden' : 'visible' }
                 pos='absolute'
@@ -240,7 +233,7 @@ const Forth = () => {
                 top='0'
             >
                 { context.home.input.timezoneReset }
-            </Center>
+            </MutedButton>
         </Step>
     )
 }

@@ -336,7 +336,9 @@ const config = defineConfig({
                                 minW: '0',
                                 p: '3',
                                 textStyle: 'md',
-                                fontWeight: 'normal',
+                                // The same weight and border in every state, so
+                                // selecting a tab never moves its text
+                                fontWeight: 'semibold',
                                 justifyContent: 'center',
                                 color: 'ink.subtle',
                                 borderWidth: '1px',
@@ -345,9 +347,13 @@ const config = defineConfig({
                                 _selected: {
                                     bg: 'ink.primary',
                                     color: 'ink.inverted',
-                                    fontWeight: 'bold',
-                                    borderColor: 'inherit',
-                                    borderBottomWidth: '0',
+                                    borderColor: 'ink.primary',
+                                },
+                                '&:not([aria-selected=true], [aria-disabled=true])': {
+                                    _hover: {
+                                        bg: 'bg.track',
+                                        color: 'ink.primary',
+                                    },
                                 },
                             },
                             content: {

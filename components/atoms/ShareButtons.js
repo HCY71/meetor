@@ -51,8 +51,6 @@ const ShareAction = ({ icon, label, onClick }) => (
         cornerShape='round'
         aria-label={ label }
         title={ label }
-        _hover={ { bg: 'ink.primary', color: 'ink.inverted' } }
-        _active={ { _motionSafe: { transform: 'scale(.95)' } } }
         onClick={ onClick }
     >
         <Icon as={ icon } boxSize='5' aria-hidden />

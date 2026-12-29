@@ -16,6 +16,7 @@ import { toast } from "react-hot-toast"
 
 import { useLang } from '@/context/LangContext'
 import { useConfigs } from '@/context/ConfigsContext'
+import MutedButton from '../atoms/MutedButton'
 import { checkWeekStart, isDateInRange } from '@/public/utils/timeFormat'
 
 const Dates = () => {
@@ -95,23 +96,15 @@ const Dates = () => {
                     <Center>
                         { currentDate.monthAndYear }
                     </Center>
-                    <Center
-                        fontSize='0.75rem'
-                        fontWeight='medium'
-                        color='ink.muted'
-                        borderColor='ink.muted'
-                        cursor='pointer'
-                        p={ '4px 8px' }
-                        border='solid 1px'
-                        borderRadius='md'
+                    <MutedButton
                         onClick={ monthControls.goBack }
                         visibility={ isToday(currentDate.date) ? 'hidden' : 'visible' }
                         pos='absolute'
-                        right='0'
-                        transform='translateX(120%)'
+                        left='100%'
+                        ml='2'
                     >
                         { context.global.button.back }
-                    </Center>
+                    </MutedButton>
                 </HStack>
                 <Center
                     onClick={ monthControls.nextMonth }
@@ -168,12 +161,10 @@ const Dates = () => {
                                         textAlign='center'
                                         key={ d }
 
-                                        cursor={ !isPast(addDays(d, 1)) ? 'pointer' : null }
+                                        cursor={ isPast(addDays(d, 1)) ? 'not-allowed' : 'pointer' }
                                         userSelect='none'
                                         transition='.2s'
-                                        _hover={ {
-                                            borderColor: !isPast(addDays(d, 1)) ? 'ink.primary' : 'transparent'
-                                        } }
+                                        _hover={ isSelected(values.dates, formatISO(d)) || isPast(addDays(d, 1)) ? undefined : { bg: 'bg.track' } }
                                         onPointerDown={
                                             !isPast(addDays(d, 1)) ?
                                                 (e) => {

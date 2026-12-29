@@ -11,7 +11,7 @@ const CustomButton = forwardRef(({ children, ghost, ...props }, ref) => {
         borderStyle="solid"
         borderColor="ink.primary"
         _hover={{
-          transform: "scale(1.02)",
+          bg: "bg.track",
         }}
         _active={{
           transform: "scale(.97)",
@@ -32,10 +32,9 @@ const CustomButton = forwardRef(({ children, ghost, ...props }, ref) => {
       borderWidth="0"
       _hover={{
         bg: "ink.hover",
-        transform: "scale(1.02)",
       }}
       _active={{
-        transform: "scale(.98)",
+        transform: "scale(.97)",
       }}
       ref={ref}
       {...props}

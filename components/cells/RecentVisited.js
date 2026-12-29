@@ -46,7 +46,6 @@ const RecentVisited = () => {
                     borderColor='border.subtle'
                     borderRadius='sm'
                     focusRingColor='ink.primary'
-                    _hover={ { color: 'ink.primary', borderColor: 'ink.subtle' } }
                     onClick={ () => setRecent([]) }
                 >
                     { context.home.clear }

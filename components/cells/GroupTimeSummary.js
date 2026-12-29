@@ -58,11 +58,11 @@ const GroupTimeSummary = ({
             fontWeight="medium"
             fontVariantNumeric="tabular-nums"
             cursor="pointer"
-            transitionProperty="background-color, border-color"
+            transitionProperty="background-color"
             transitionDuration="fast"
             _motionReduce={{ transition: "none" }}
-            _hover={{ bg: "bg.track", borderColor: "ink.subtle" }}
-            _active={{ bg: "bg.track", borderColor: "ink.muted" }}
+            _hover={{ bg: "bg.track" }}
+            _active={{ bg: "bg.track" }}
             focusVisibleRing="inside"
             onClick={() => onJump(cell)}
           >

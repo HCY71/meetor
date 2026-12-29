@@ -161,7 +161,7 @@ const SideBar = () => {
               borderStyle="solid"
               borderColor="border"
             >
-              <Box asChild fontWeight="bold">
+              <Box asChild fontWeight="bold" textUnderlineOffset="3px" _hover={{ textDecoration: "underline" }}>
                 <Link href="/about" rel="noopener noreferrer" onClick={onClose}>
                   {`${context.global.settings.about}`}
                 </Link>

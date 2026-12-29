@@ -7,6 +7,7 @@ import {
 } from '@chakra-ui/react'
 import { useId } from 'react'
 import CustomSelect from '../atoms/CustomSelect'
+import MutedButton from '../atoms/MutedButton'
 import { toast } from 'react-hot-toast'
 import { useLang } from '@/context/LangContext'
 
@@ -95,24 +96,13 @@ const ScheduleControls = ({ tips, index, timezoneConfigs, event }) => {
                         size='sm'
                         onChange={ timezoneConfigs.updateTimezone }
                     />
-                    <Center
-                        as='button'
-                        type='button'
-                        flexShrink={ 0 }
-                        fontSize='xs'
-                        fontWeight='medium'
-                        color='ink.muted'
-                        borderColor='ink.muted'
-                        cursor='pointer'
-                        px='2'
-                        minH='8'
-                        borderWidth='1px'
-                        borderRadius='md'
+                    <MutedButton
+                        h='8'
                         onClick={ () => timezoneConfigs.updateTimezone(event.timezone) }
-                        display={ event.timezone === timezoneConfigs.timezone ? 'none' : 'flex' }
+                        visibility={ event.timezone === timezoneConfigs.timezone ? 'hidden' : 'visible' }
                     >
                         { context.home.input.timezoneReset }
-                    </Center>
+                    </MutedButton>
                 </HStack>
             ) }
             <Box display='grid' flex='1 1 200px' minW='0'>

@@ -46,8 +46,9 @@ const Days = () => {
                                     fontWeight={ isSelected(values.days, day) ? 'bold' : (today.day === day ? 'bold' : 'normal') }
                                     cursor='pointer'
                                     userSelect='none'
+                                    _hover={ isSelected(values.days, day) ? undefined : { bg: 'bg.track' } }
                                     _active={ {
-                                        transform: 'scale(.95)'
+                                        transform: 'scale(.97)'
                                     } }
                                     bg={ isSelected(values.days, day) ? 'ink.primary' : 'transparent' }
                                     color={ isSelected(values.days, day) ? 'ink.inverted' : 'ink.primary' }
