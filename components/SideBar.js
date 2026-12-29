@@ -12,6 +12,7 @@ import {
 } from "@chakra-ui/react";
 import CustomButton from "./atoms/CustomButton";
 import CustomSwitch from "./atoms/CustomSwitch";
+import FadeInImage from "./atoms/FadeInImage";
 import { useColorMode } from "@/components/ColorMode";
 import { useLang } from "@/context/LangContext";
 import { useConfigs } from "@/context/ConfigsContext";
@@ -147,10 +148,11 @@ const SideBar = () => {
               <Center w="full" mt="5">
                 {/* <!-- WebCurate Spotlight -->    */}
                 <a href="https://webcurate.co/p/meetor" target="_blank">
-                  <img
+                  <FadeInImage
                     src="https://webcurate.co/assets/images/webcurate-featured-badge.svg"
                     alt="Meetor Featured on WebCurate"
-                    style={{ maxWidth: "250px", maxHeight: "54px" }}
+                    width={250}
+                    height={54}
                   />
                 </a>
               </Center>

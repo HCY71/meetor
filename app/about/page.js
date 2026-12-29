@@ -1,15 +1,23 @@
 'use client'
-import { Box, Image, Separator, Link } from "@chakra-ui/react"
+import { Box, Separator, Link } from "@chakra-ui/react"
+import FadeInImage from "@/components/atoms/FadeInImage"
 import { useLang } from "@/context/LangContext"
 import { author } from "@/content"
 
 import { GAclickEvent } from '@/public/utils/GA'
 
+const STEP_IMAGE_SIZES = {
+    '/steps/01.jpg': { width: 502, height: 708 },
+    '/steps/02.jpg': { width: 780, height: 1180 },
+    '/steps/03.jpg': { width: 830, height: 1034 },
+    '/steps/04.jpg': { width: 813, height: 1116 },
+}
+
 const AboutPage = () => {
     const { context } = useLang()
     return (
         <Box maxW='520px'>
-            <Image src="./banner.png" w='100%' alt="meetor alt image" />
+            <FadeInImage src="./banner.png" width={ 3554 } height={ 1117 } alt="meetor alt image" />
             <BodyText mt='5'>{ context.about.description }</BodyText>
             <H2>{ context.about.meetorOverview }</H2>
             <BodyText>{ context.about.meetorOverviewDescription }</BodyText>
@@ -20,7 +28,7 @@ const AboutPage = () => {
                     <Box key={ i }>
                         <ListItem num={ '0' + (i + 1) }>{ step.title }</ListItem>
                         <BodyText mt='1' mx='1' whiteSpace='pre-line'>{ step.content }</BodyText>
-                        <Image src={ step.image } mt='2' maxW='100%' alt={ 'step' + (i + 1) + ' description' } borderRadius='lg' />
+                        <FadeInImage src={ step.image } { ...STEP_IMAGE_SIZES[ step.image ] } mt='2' alt={ 'step' + (i + 1) + ' description' } borderRadius='lg' />
                     </Box>
                 )) }
             </Box>
@@ -28,7 +36,7 @@ const AboutPage = () => {
             <H1>{ context.about.aboutAuthor }</H1>
             <Box display='flex' mt='5' gap={ { base: '8', md: '10' } }>
                 <Box>
-                    <Image src="./author-portrait.webp" alt="portrait of Erkin Hsu" w={ '120px' } h={ '120px' } borderRadius='full' cornerShape='round' />
+                    <FadeInImage src="./author-portrait.webp" alt="portrait of Erkin Hsu" width={ 400 } height={ 400 } w='120px' borderRadius='full' cornerShape='round' />
                 </Box>
                 <Box>
                     <Box display='flex' flexDir={ { base: 'column', md: 'row' } } gap='2' alignItems={ { base: 'start', md: 'end' } }>
