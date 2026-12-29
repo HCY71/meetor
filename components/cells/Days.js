@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { HStack, Center, Field } from "@chakra-ui/react"
 import { FieldArray, useFormikContext } from "formik"
+import { pressEffect } from "@/components/atoms/CustomButton"
 import useToday from "@/hooks/useDate"
 import { useLang } from "@/context/LangContext"
 import { checkWeekStart } from "@/public/utils/timeFormat"
@@ -56,9 +57,7 @@ const Days = () => {
                                     cursor='pointer'
                                     userSelect='none'
                                     _hover={ isSelected(values.days, day) ? undefined : { bg: 'bg.track' } }
-                                    _active={ {
-                                        transform: 'scale(.97)'
-                                    } }
+                                    { ...pressEffect }
                                     focusVisibleRing='outside'
                                     onClick={ (e) => handleKeyboardClick(e, day) }
                                     bg={ isSelected(values.days, day) ? 'ink.primary' : 'transparent' }

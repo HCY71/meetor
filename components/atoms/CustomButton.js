@@ -1,6 +1,19 @@
 import { forwardRef } from "react";
 import { Button } from "@chakra-ui/react";
 
+// Shared by every control that shrinks while it is pressed
+export const pressEffect = {
+  // Without its own layer the text is redrawn when the shrinking starts and
+  // stops, and visibly jumps between blurred and sharp
+  willChange: "transform",
+  _active: {
+    transform: "scale(.97)",
+    // Covers the edge the button shrinks away from. A pointer there would
+    // otherwise be outside the button on release, and the click would be lost
+    _after: { content: '""', pos: "absolute", inset: "-2%" },
+  },
+};
+
 const CustomButton = forwardRef(({ children, ghost, ...props }, ref) => {
   if (ghost)
     return (
@@ -13,9 +26,7 @@ const CustomButton = forwardRef(({ children, ghost, ...props }, ref) => {
         _hover={{
           bg: "bg.track",
         }}
-        _active={{
-          transform: "scale(.97)",
-        }}
+        {...pressEffect}
         ref={ref}
         {...props}
       >
@@ -33,9 +44,7 @@ const CustomButton = forwardRef(({ children, ghost, ...props }, ref) => {
       _hover={{
         bg: "ink.hover",
       }}
-      _active={{
-        transform: "scale(.97)",
-      }}
+      {...pressEffect}
       ref={ref}
       {...props}
     >
