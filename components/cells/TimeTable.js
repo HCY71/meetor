@@ -51,6 +51,7 @@ import { downloadObjectAsJson, downloadRowsAsCsv } from "@/lib/download";
 
 import { format, addMinutes } from "date-fns";
 import { tz } from "@date-fns/tz";
+import { toast } from "react-hot-toast";
 
 const buildLocalTimes = (event, timezone, weekStartsOn) => {
   const timezoneDifference = getUTCOffsetDifference(event.timezone, timezone);
@@ -726,6 +727,10 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
     };
   }, [cancelDrag, cancelScheduledDragRender]);
 
+  const explainOutsideRange = useCallback(() => {
+    toast(context.global.toast.outsideRange, { id: "outside-range", icon: "😵‍💫" });
+  }, [context]);
+
   const handlePointerDown = useCallback(
     (pointerEvent) => {
       if (readOnly || pointerEvent.button !== 0) return;
@@ -736,7 +741,10 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
       if (!cellElement) return;
 
       const cell = getCellCoordinates(cellElement);
-      if (!cell.isSelectable) return;
+      if (!cell.isSelectable) {
+        explainOutsideRange();
+        return;
+      }
 
       pointerEvent.preventDefault();
       cellElement.focus({ preventScroll: true });
@@ -755,7 +763,7 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
       setDragSelection(nextDragSelection);
       setFocusedCellId(cell.id);
     },
-    [readOnly],
+    [explainOutsideRange, readOnly],
   );
 
   const handlePointerMove = useCallback((pointerEvent) => {
@@ -828,24 +836,14 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
 
   const moveKeyboardFocus = useCallback(
     (keyboardEvent, currentCell, rowChange, columnChange) => {
-      let nextRowIndex = currentCell.rowIndex + rowChange;
-      let nextColumnIndex = currentCell.columnIndex + columnChange;
-
-      while (cellMatrix[nextRowIndex]?.[nextColumnIndex]) {
-        const nextCell = cellMatrix[nextRowIndex][nextColumnIndex];
-        if (readOnly || nextCell.isSelectable) {
-          const nextCellElement = keyboardEvent.currentTarget.querySelector(
-            `[data-time-row="${nextRowIndex}"][data-time-column="${nextColumnIndex}"]`,
-          );
-          nextCellElement?.focus();
-          return;
-        }
-
-        nextRowIndex += rowChange;
-        nextColumnIndex += columnChange;
-      }
+      const nextRowIndex = currentCell.rowIndex + rowChange;
+      const nextColumnIndex = currentCell.columnIndex + columnChange;
+      const nextCellElement = keyboardEvent.currentTarget.querySelector(
+        `[data-time-row="${nextRowIndex}"][data-time-column="${nextColumnIndex}"]`,
+      );
+      nextCellElement?.focus();
     },
-    [cellMatrix, readOnly],
+    [],
   );
 
   const handleGridKeyDown = useCallback(
@@ -887,7 +885,10 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
         return;
       }
 
-      if (!currentCell.isSelectable) return;
+      if (!currentCell.isSelectable) {
+        explainOutsideRange();
+        return;
+      }
       const previousSelection = selectedTimeRef.current;
       const nextSelection = new Set(previousSelection);
       if (nextSelection.has(currentCell.id)) {
@@ -897,7 +898,7 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
       }
       commitSelection(nextSelection, previousSelection);
     },
-    [commitSelection, moveKeyboardFocus, readOnly],
+    [commitSelection, explainOutsideRange, moveKeyboardFocus, readOnly],
   );
 
   const handleGridFocus = useCallback((focusEvent) => {
@@ -1039,10 +1040,7 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
   const firstFocusableCell = gridCells.find((cell) => {
     return readOnly || cell.isSelectable;
   })?.id;
-  const focusedCell = cellById.get(focusedCellId);
-  const tabStopId = focusedCell && (readOnly || focusedCell.isSelectable)
-    ? focusedCell.id
-    : firstFocusableCell;
+  const tabStopId = cellById.get(focusedCellId)?.id ?? firstFocusableCell;
   const columnCount =
     event.type === "dates" ? localTimes.dates.length : localTimes.days.length;
   const rowCount = event.allDay
@@ -1420,6 +1418,8 @@ const TimeCell = memo(
           cursor={
             isReadOnly ? "default" : isSelectable ? "pointer" : "not-allowed"
           }
+          // a cell outside the event's hours is too faint to show its focus ring
+          _focusVisible={isSelectable ? undefined : { opacity: 1 }}
           {...props}
         >
           {visibleCount !== null && (

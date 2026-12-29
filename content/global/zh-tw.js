@@ -36,7 +36,8 @@ const globalZhTw = {
         linkCopied: "連結已複製!",
         nameFirst: "先填上名字吧!",
         emptyForm: "有些欄位忘記囉！",
-        selectPast: "逝去的時光無法倒回。"
+        selectPast: "逝去的時光無法倒回。",
+        outsideRange: "這個時段不在行程的時間範圍內。"
     },
     donateAlert: {
         title: "這個 本來 是 廣告 的",

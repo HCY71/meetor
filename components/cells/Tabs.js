@@ -2,7 +2,6 @@ import {
     Box,
     Tabs,
     Tag,
-    Center,
     HStack,
 } from '@chakra-ui/react'
 import { useId } from 'react'
@@ -12,7 +11,6 @@ import { toast } from 'react-hot-toast'
 import { useLang } from '@/context/LangContext'
 
 const CustomTabs = ({
-    onMouseDown = [],
     tab,
     panel,
     sharedPanel,
@@ -30,8 +28,16 @@ const CustomTabs = ({
     const triggerId = (value) => `${id}-tab-${value}`
 
     const handleDisable = () => {
-        toast(context.global.toast.nameFirst, { icon: '😵‍💫' })
+        toast(context.global.toast.nameFirst, { id: 'name-first', icon: '😵‍💫' })
         inputRef?.current?.focus()
+    }
+
+    const handleValueChange = ({ value }) => {
+        if (isDisabled && value === '0') {
+            handleDisable()
+            return
+        }
+        onChange?.(Number(value))
     }
 
     return (
@@ -42,29 +48,18 @@ const CustomTabs = ({
             ids={ sharedPanel ? { trigger: triggerId, content: () => sharedPanelId } : undefined }
             value={ index === undefined ? undefined : String(index) }
             defaultValue={ index === undefined ? '0' : undefined }
-            onValueChange={ ({ value }) => onChange?.(Number(value)) }
+            onValueChange={ handleValueChange }
+            // Arrow keys only move to the first tab while it can't open, so its
+            // reason waits for a click or Enter
+            activationMode={ isDisabled ? 'manual' : 'automatic' }
         >
             <Tabs.List display='flex' gap='1.5'>
-                <Center
-                    onClick={ isDisabled ? handleDisable : undefined }
-                    cursor={ isDisabled ? 'not-allowed' : undefined }
-                    flex='1'
-                >
-                    <Tabs.Trigger
-                        value='0'
-                        disabled={ isDisabled }
-                        w='100%'
-                        onMouseDown={ onMouseDown[0] }
-                        pointerEvents={ isDisabled ? 'none' : undefined }
-                    >
-                        { tab[0] }
-                    </Tabs.Trigger>
-                </Center>
-                <Center flex='1'>
-                    <Tabs.Trigger value='1' w='100%' onMouseDown={ onMouseDown[1] }>
-                        { tab[1] }
-                    </Tabs.Trigger>
-                </Center>
+                <Tabs.Trigger value='0' aria-disabled={ isDisabled || undefined }>
+                    { tab[0] }
+                </Tabs.Trigger>
+                <Tabs.Trigger value='1'>
+                    { tab[1] }
+                </Tabs.Trigger>
             </Tabs.List>
             { sharedPanel ? (
                 <Box id={ sharedPanelId } role='tabpanel' aria-labelledby={ triggerId(index) } py='2'>

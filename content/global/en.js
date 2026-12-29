@@ -36,7 +36,8 @@ const globalEn = {
         linkCopied: "Link Copied!",
         nameFirst: "Fill your name first.",
         emptyForm: "You missed some fields.",
-        selectPast: "The past has passed by."
+        selectPast: "The past has passed by.",
+        outsideRange: "This time is outside the event's hours."
     },
     donateAlert: {
         title: "This Could Be an Ad",
