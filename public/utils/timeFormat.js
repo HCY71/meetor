@@ -9,9 +9,7 @@ import {
     setDay,
     getDay,
     addHours,
-    addMinutes,
-    getMinutes,
-    getHours
+    addMinutes
 } from "date-fns"
 import { tzOffset, tz } from "@date-fns/tz"
 import { zhTW } from "date-fns/locale"
@@ -195,9 +193,12 @@ const combineDaysAndTime = (day, time, timezone, isAllDay, offsetDifference) => 
     }
 
     const delta = offsetDifference ?? getUTCOffsetDifference('UTC', timezone)
-    const fullDate = addMinutes(setDay(new Date('1999-11-24'), parseInt(day)), time * 60 - delta * 60).toISOString()
+    // Counted in hours of the week in UTC, because dates would follow the browser's
+    // timezone and put the same slot on another day in the Americas
+    const hoursInWeek = 7 * 24
+    const hourOfWeek = (parseInt(day) * 24 + time - delta + hoursInWeek) % hoursInWeek
 
-    return getDay(fullDate, { in: tz('UTC') }) + '-' + (getHours(fullDate, { in: tz('UTC') }) + getMinutes(fullDate, { in: tz('UTC') }) / 60)
+    return Math.floor(hourOfWeek / 24) + '-' + hourOfWeek % 24
 }
 
 // Functions for fallback to old data

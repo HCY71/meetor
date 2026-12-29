@@ -185,7 +185,7 @@ const buildLocalTimes = (event, timezone, weekStartsOn) => {
   };
 };
 
-const buildSelectableTimeSet = (event, weekStartsOn) => {
+const buildSelectableTimeSet = (event) => {
   if (event.allDay && event.type === "dates") {
     return new Set(event.dates.map((date) => new Date(date).toISOString()));
   }
@@ -201,7 +201,6 @@ const buildSelectableTimeSet = (event, weekStartsOn) => {
   const eventTimezoneOffset = getUTCOffsetDifference("UTC", event.timezone);
   // A slot is named after its start, so the event's end time is not a slot
   const eventTimes = getTimesFromRange(event.range).slice(0, -1);
-  const eventDays = reorderSunDay(event.days, weekStartsOn);
   const selectableTimes = eventTimes.flatMap((time) => {
     if (event.type === "dates") {
       return event.dates.map((date) =>
@@ -215,7 +214,7 @@ const buildSelectableTimeSet = (event, weekStartsOn) => {
       );
     }
 
-    return eventDays.map((day) =>
+    return event.days.map((day) =>
       combineDaysAndTime(
         day,
         time,
@@ -277,6 +276,46 @@ const parseLegacyDayData = (dayAndTime, event) => {
   if (utcTime < 0) return `${(dayIndex + 6) % 7}-${utcTime + 24}`;
   if (utcTime >= 24) return `${(dayIndex + 1) % 7}-${utcTime - 24}`;
   return `${dayIndex}-${utcTime}`;
+};
+
+const moveSlotOneDayBack = (slot) => {
+  const [day, time] = slot.split("-");
+  return `${(Number(day) + 6) % 7}-${time}`;
+};
+
+// Before answers carried hasUTCDays, browsers behind UTC, such as any in the
+// Americas, saved every weekly slot one day late.
+const isSavedOneDayLate = (response, slots, selectableTimeSet) => {
+  const fittingSlots = slots.filter((slot) => selectableTimeSet.has(slot));
+  const fittingSlotsOneDayBack = slots.filter((slot) =>
+    selectableTimeSet.has(moveSlotOneDayBack(slot)),
+  );
+
+  if (fittingSlots.length !== fittingSlotsOneDayBack.length) {
+    return fittingSlotsOneDayBack.length > fittingSlots.length;
+  }
+
+  // The event has both days, so only the timezone of the answer can tell
+  return getUTCOffsetDifference("UTC", response.timezone) < 0;
+};
+
+const getAnsweredSlots = (response, event, timezone, selectableTimeSet) => {
+  if (!Array.isArray(response?.time)) return [];
+
+  const slots = response.time
+    .map((time) => {
+      return event.type === "dates"
+        ? parseLegacyDateData(time, event, timezone)
+        : parseLegacyDayData(time, event);
+    })
+    .filter((slot) => slot !== undefined);
+
+  const hasWeeklyHours = event.type === "days" && !event.allDay;
+  if (!hasWeeklyHours || response.hasUTCDays) return slots;
+
+  return isSavedOneDayLate(response, slots, selectableTimeSet)
+    ? slots.map(moveSlotOneDayBack)
+    : slots;
 };
 
 const buildSelectionPreview = (dragSelection, cellMatrix) => {
@@ -453,8 +492,8 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
   );
 
   const selectableTimeSet = useMemo(
-    () => buildSelectableTimeSet(event, configs.weekStartsOn),
-    [event, configs.weekStartsOn],
+    () => buildSelectableTimeSet(event),
+    [event],
   );
 
   const gridCells = useMemo(() => {
@@ -505,17 +544,10 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
     const availabilityByTime = {};
 
     users?.forEach((eventUser) => {
-      if (!Array.isArray(eventUser.time)) return;
-
+      const answeredSlots = getAnsweredSlots(eventUser, event, timezone, selectableTimeSet);
       const countedSlots = new Set();
-      eventUser.time.forEach((time) => {
-        const normalizedTime =
-          event.type === "dates"
-            ? parseLegacyDateData(time, event, timezone)
-            : parseLegacyDayData(time, event);
-
-        if (normalizedTime === undefined) return;
-        const slotId = String(normalizedTime);
+      answeredSlots.forEach((slot) => {
+        const slotId = String(slot);
         if (countedSlots.has(slotId)) return;
         countedSlots.add(slotId);
         if (availabilityByTime[slotId]) {
@@ -527,7 +559,7 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
     });
 
     return availabilityByTime;
-  }, [event, timezone, users]);
+  }, [event, selectableTimeSet, timezone, users]);
 
   const bestSlots = useMemo(() => {
     if (participantCount === 0) return [];
@@ -612,19 +644,12 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
   }, [activeGroupCellId, groupAnchorRect]);
 
   useEffect(() => {
-    const userSelectedTime = Array.isArray(savedResponse?.time) ? savedResponse.time : [];
-
-    const normalizedSelection = userSelectedTime
-      .map((time) => {
-        return event.type === "dates"
-          ? parseLegacyDateData(time, event, timezoneRef.current)
-          : parseLegacyDayData(time, event);
-      })
-      .filter((time) => time !== undefined);
-    const nextSelection = new Set(normalizedSelection);
+    const nextSelection = new Set(
+      getAnsweredSlots(savedResponse, event, timezoneRef.current, selectableTimeSet),
+    );
     selectedTimeRef.current = nextSelection;
     setSelectedTime(nextSelection);
-  }, [event, user, savedResponse]);
+  }, [event, user, savedResponse, selectableTimeSet]);
 
   useEffect(() => {
     if (event.allDay) {
@@ -661,13 +686,12 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
   const persistSelection = useCallback(
     (nextSelection) => {
       if (!user) return;
-      void POST_USER_TIME(eventId, {
-        user,
-        time: [...nextSelection],
-        timezone,
-      });
+      const answer = { user, time: [...nextSelection], timezone };
+      // Marks the answer as one that isSavedOneDayLate does not have to correct
+      if (event.type === "days") answer.hasUTCDays = true;
+      void POST_USER_TIME(eventId, answer);
     },
-    [POST_USER_TIME, eventId, timezone, user],
+    [POST_USER_TIME, event.type, eventId, timezone, user],
   );
 
   const commitSelection = useCallback(
