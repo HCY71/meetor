@@ -13,9 +13,9 @@ import { initGA, logPageView } from '@/public/utils/GA'
 import introConsole from '@/lib/introConsole'
 import { seo } from '@/content'
 
-// Runs before the first paint, so the about page opens in the saved language
-// instead of flashing English first. A visitor without a saved language gets the
-// default, which needs no attribute.
+// Runs before the first paint, so the homepage title and the about page open in the
+// saved language instead of flashing English first. A visitor without a saved
+// language gets the default, which needs no attribute.
 const APPLY_SAVED_LANGUAGE = `try { document.documentElement.dataset.language = JSON.parse(localStorage.getItem('meetor_configs')).lang } catch {}`
 
 export default function RootLayout({ children }) {

@@ -8,7 +8,7 @@ import PageSkeleton from "./cells/PageSkeleton"
 import { useLang } from "@/context/LangContext"
 
 // These bring the text they open with, so they show without waiting for the rest
-const PAGES_WITH_OWN_TEXT = [ '/about' ]
+const PAGES_WITH_OWN_TEXT = [ '/', '/about' ]
 
 const PageContainer = ({ children }) => {
     const { isLoading } = useLang()

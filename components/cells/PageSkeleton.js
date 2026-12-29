@@ -28,50 +28,27 @@ const SkeletonGrid = ({ columns, rows, cellHeight }) => (
     </Grid>
 )
 
-const HomePageSkeleton = () => (
-    <VStack aria-busy='true' w='100%' gap='2'>
-        <VStack aria-hidden w='100%' gap={ { base: '3', md: '5' } }>
-            <VStack w='100%' gap='0'>
-                <VStack w='100%' gap='0' fontSize={ { base: '2.75rem', md: '4rem' } }>
-                    <Center w='100%' h='1.15em'><Skeleton w='4.5em' maxW='90%' h='0.75em' /></Center>
-                    <Center w='100%' h='1.15em'><Skeleton w='4.55em' maxW='90%' h='0.75em' /></Center>
-                </VStack>
-                <VStack
-                    w='100%'
-                    maxW='52ch'
-                    mt={ { base: '8px', md: '20px' } }
-                    fontSize={ { base: '14px', md: '16px' } }
-                    gap='0'
-                >
-                    <Center w='100%' h='1.5em'><Skeleton w='92%' h='0.75em' /></Center>
-                    <Center w='100%' h='1.5em'><Skeleton w='87%' h='0.75em' /></Center>
-                    <Center w='100%' h='1.5em' hideFrom='md'><Skeleton w='55%' h='0.75em' /></Center>
-                </VStack>
+export const HomeFormSkeleton = () => (
+    <VStack aria-hidden w='520px' maxW='100%' mt={ { base: '5', md: '10' } } gap={ { base: '6', md: '10' } }>
+        <SkeletonStep labelWidth='40%'>
+            <Skeleton w='100%' h='12' />
+        </SkeletonStep>
+        <SkeletonStep labelWidth='32%'>
+            <SkeletonTabs />
+            <VStack w='100%' align='stretch' pt='3' pb='4'>
+                <Skeleton w='43%' h='6' />
+                <Center h='60px'><Skeleton w='36%' h='4' /></Center>
+                <Center h={ { base: '1.35rem', md: '6' } }><SkeletonGrid columns={ 7 } rows={ 1 } cellHeight='4' /></Center>
+                <SkeletonGrid columns={ 7 } rows={ 5 } cellHeight='52px' />
             </VStack>
-            <EventCountSkeleton />
-        </VStack>
-
-        <VStack aria-hidden w='520px' maxW='100%' mt={ { base: '5', md: '10' } } gap={ { base: '6', md: '10' } }>
-            <SkeletonStep labelWidth='40%'>
-                <Skeleton w='100%' h='12' />
-            </SkeletonStep>
-            <SkeletonStep labelWidth='32%'>
-                <SkeletonTabs />
-                <VStack w='100%' align='stretch' py='4'>
-                    <Skeleton w='43%' h='6' />
-                    <Center h={ { base: '6', md: '9' } }><Skeleton w='36%' h='4' /></Center>
-                    <SkeletonGrid columns={ 7 } rows={ 1 } cellHeight='4' />
-                    <SkeletonGrid columns={ 7 } rows={ 5 } cellHeight='52px' />
-                </VStack>
-            </SkeletonStep>
-            <SkeletonStep labelWidth='50%'>
-                <Skeleton mt='4' mx={ { base: '2', sm: '5' } } h='3.5' borderRadius='full' cornerShape='round' />
-            </SkeletonStep>
-            <SkeletonStep labelWidth='25%' mt='10'>
-                <Skeleton w='100%' h='12' />
-            </SkeletonStep>
-            <Skeleton w='5.5rem' h='9' mt='10' />
-        </VStack>
+        </SkeletonStep>
+        <SkeletonStep labelWidth='50%'>
+            <Skeleton mt='4' mx={ { base: '2', sm: '5' } } h='3.5' borderRadius='full' cornerShape='round' />
+        </SkeletonStep>
+        <SkeletonStep labelWidth='25%' mt='10'>
+            <Skeleton w='100%' h='12' />
+        </SkeletonStep>
+        <Skeleton w='5.5rem' h='9' mt='10' />
     </VStack>
 )
 
@@ -115,7 +92,6 @@ export const EventPageSkeleton = () => (
 )
 
 const PageSkeleton = ({ pathname }) => {
-    if (pathname === '/') return <HomePageSkeleton />
     if (pathname?.startsWith('/events/')) return <EventPageSkeleton />
 
     return (

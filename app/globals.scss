@@ -70,7 +70,8 @@ html.dark {
   }
 }
 
-// The about page has every language in its HTML and shows one of them
+// The homepage title and the about page have every language in their HTML and show
+// one of them
 html:not([data-language='zh-tw']) .text-zh-tw,
 html[data-language='zh-tw'] .text-en {
   display: none;

@@ -9,7 +9,8 @@ export const LangProvider = ({ children }) => {
     const { configs } = useConfigs()
     const { data, isLoading } = useSWR(`/api/static?lang=${configs.lang}`, swrFetcher)
 
-    // The about page picks its language from this attribute in globals.scss
+    // The homepage title and the about page pick their language from this attribute
+    // in globals.scss
     useEffect(() => {
         document.documentElement.dataset.language = configs.lang
     }, [ configs.lang ])
