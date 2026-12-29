@@ -1,9 +1,6 @@
 'use client'
 import { useState, useEffect } from "react"
-import {
-    VStack,
-    Text
-} from "@chakra-ui/react"
+import { Text } from "@chakra-ui/react"
 import Header from "@/components/atoms/Header"
 import SecondForm from "@/components/SecondForm"
 import { CopyLink, Share } from "@/components/atoms/ShareButtons"
@@ -14,8 +11,7 @@ import useDate from "@/hooks/useDate"
 import useLocalStorage from "@/hooks/useLocalStorage"
 import { useLang } from "@/context/LangContext"
 import { useConfigs } from "@/context/ConfigsContext"
-import Link from "next/link"
-import CustomButton from "@/components/atoms/CustomButton"
+import { NotFoundNotice } from "@/components/cells/PageNotice"
 import { EventPageSkeleton } from "@/components/cells/PageSkeleton"
 import EventPageFrame, { eventTitleSize } from "@/components/cells/EventPageFrame"
 import { EventProvider } from "@/context/EventContext"
@@ -50,22 +46,7 @@ const Page = () => {
     }, [ isLoading, data ])
 
     // handle event not found
-    if (notFound) return (
-        <VStack gap={ 15 } >
-            <VStack gap={ 5 }>
-                <Header fontSize={ { base: '4rem', md: '5rem' } }>{ context.eventNotFound.title }</Header>
-                <Header fontSize={ { base: '1.5rem', md: '2rem' } }>{ context.notFound.title }</Header>
-            </VStack>
-            <VStack>
-                <Text fontWeight='bold'>{ context.notFound.tryGoHome }</Text>
-                <Link href="/">
-                    <CustomButton ghost>
-                        Home
-                    </CustomButton>
-                </Link>
-            </VStack>
-        </VStack>
-    )
+    if (notFound) return <NotFoundNotice title={ context.eventNotFound.title } description={ context.eventNotFound.description } />
     else if (!event) return <EventPageSkeleton />
     return (
         <EventProvider event={ event }>

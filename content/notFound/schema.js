@@ -1,6 +1,7 @@
 const notFoundSchema = {
     title: "string",
-    tryGoHome: "string",
+    description: "string",
+    goHome: "string",
 }
 
 export default notFoundSchema

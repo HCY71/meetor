@@ -1,6 +1,7 @@
 const notFoundEn = {
-    title: "Where am I? who am I? ",
-    tryGoHome: "Try GO HOME"
+    title: "Page Not Found",
+    description: "Where am I? Who am I? Either way, this page doesn't exist.",
+    goHome: "Go Home"
 }
 
 export default notFoundEn
