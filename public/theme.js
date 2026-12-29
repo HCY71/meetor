@@ -99,7 +99,13 @@ const semanticShadows = {
     glow: { value: 'rgba(255, 255, 255, 0.7) 0px 0px 76.9166px, rgba(255, 255, 255, 0.4) 0px 0px 26.3055px, rgba(255, 255, 255, 0.3) 0px 0px 13.1528px, rgb(255, 255, 255) 0px 0px 3.75793px, rgb(255, 255, 255) 0px 0px 1.87897px' },
     // The dark surface already reads as raised, so it needs no drop shadow
     menu: { value: { _light: '0 8px 32px rgba(0, 0, 0, 0.10)', _dark: 'none' } },
-    switchTrack: { value: { _light: 'inset 0px -1px 4px rgba(0, 0, 0, 0.06)', _dark: 'inset 0px -1px 2px rgba(255, 255, 255, 0.1)' } },
+    // The light shadows are tinted with the slate of ink.muted and kept tight. Plain
+    // black, or a wide blur, turns muddy on the grey track. The white thumb already
+    // stands out in the dark mode and needs none.
+    switchTrack: { value: { _light: 'inset 0px -1px 2px rgba(74, 85, 104, 0.18)', _dark: 'inset 0px -1px 2px rgba(255, 255, 255, 0.1)' } },
+    switchThumb: { value: { _light: '0px 1px 2px rgba(74, 85, 104, 0.22)', _dark: 'none' } },
+    smallSwitchTrack: { value: { _light: 'inset 0px -1px 2px rgba(74, 85, 104, 0.08)', _dark: 'inset 0px -1px 2px rgba(255, 255, 255, 0.1)' } },
+    smallSwitchThumb: { value: { _light: '0px 1px 2px rgba(74, 85, 104, 0.16)', _dark: 'none' } },
     // v2's "base" shadow, which the range slider thumbs were drawn with
     thumb: { value: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)' },
     // The timetable popover asks for lg; v3's lg is a softer, tinted shadow
@@ -322,14 +328,11 @@ const config = defineConfig({
                         borderWidth: '1px',
                         borderStyle: 'solid',
                         borderColor: 'border.subtle',
-                        boxShadow: 'switchTrack',
+                        boxShadow: 'smallSwitchTrack',
                         cornerShape: 'round',
                     },
                     thumb: {
                         cornerShape: 'round',
-                        borderWidth: '1px',
-                        borderStyle: 'solid',
-                        borderColor: 'border.subtle',
                     },
                 },
                 variants: {
@@ -343,7 +346,7 @@ const config = defineConfig({
                             },
                             thumb: {
                                 scale: '1',
-                                boxShadow: 'none',
+                                boxShadow: 'smallSwitchThumb',
                                 _checked: {
                                     bg: 'white',
                                 },

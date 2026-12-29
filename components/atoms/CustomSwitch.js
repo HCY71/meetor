@@ -31,6 +31,7 @@ const CustomSwitch = ({ ...props }) => {
                 cornerShape='round'
                 h='32px'
                 w='32px'
+                boxShadow='switchThumb'
                 // Named so it slides across during the page's fade instead of
                 // fading along with it
                 viewTransitionName='color-mode-thumb'
