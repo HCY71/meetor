@@ -8,7 +8,7 @@ const homeEn = {
         name: "Give Your Event a Name",
         chooseDates: "Choose Your Dates",
         chooseRange: "Set a Time Range",
-        placeholder: "Christmas Dinner",
+        placeholder: "More Dinners in 2027",
         switch: "All Day",
         timezone: "Timezone",
         timezoneReset: "Reset",

@@ -9,7 +9,7 @@ const eventZhTw = {
     input: {
         name: "填上你的姓名",
         checkTime: "確認你的時間",
-        placeholder: "聖誕老人"
+        placeholder: "老室友"
     },
     loadError: {
         title: "行程載入失敗",
