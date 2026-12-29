@@ -5,7 +5,7 @@ import {
 } from '@chakra-ui/react'
 import { MenuIconComposition } from './SideBar'
 import SideBar from './SideBar'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 const Navbar = ({ loading }) => {
     if (loading) return (
@@ -92,10 +92,6 @@ const ProgressiveBlur = () => {
 }
 
 const Template = ({ children }) => {
-    const router = useRouter()
-    const goHome = () => {
-        router.push('/')
-    }
     return (
         <>
             <ProgressiveBlur />
@@ -110,13 +106,17 @@ const Template = ({ children }) => {
                 p={ { base: '0 12px', md: '0 40px' } }
             >
                 <Center
+                    asChild
                     fontWeight='bold'
                     fontSize={ '20px' }
-                    onClick={ goHome }
-                    cursor='pointer'
-                    h='100%'
+                    h='10'
+                    px='2.5'
+                    mx='-2.5'
+                    borderRadius='md'
+                    focusVisibleRing='inside'
+                    _hover={ { color: 'ink.muted' } }
                 >
-                    Meetor
+                    <Link href='/'>Meetor</Link>
                 </Center>
                 { children }
             </HStack>

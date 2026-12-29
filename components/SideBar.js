@@ -35,19 +35,26 @@ const SideBar = () => {
       unmountOnExit
       autoFocus={false}
     >
-      <Popover.Trigger asChild>
-        <MenuIcon
-          isOpen={open}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(keyboardEvent) => {
-            if (keyboardEvent.key === "Enter" || keyboardEvent.key === " ") {
-              keyboardEvent.preventDefault();
-              onToggle();
-            }
-          }}
-        />
-      </Popover.Trigger>
+      {/* As tall as the navbar, so the panel opens below the navbar rather than
+          below the shorter button */}
+      <Popover.Anchor asChild>
+        <Center h="100%" w="36px">
+          <Popover.Trigger asChild>
+            <MenuIcon
+              className="group"
+              isOpen={open}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(keyboardEvent) => {
+                if (keyboardEvent.key === "Enter" || keyboardEvent.key === " ") {
+                  keyboardEvent.preventDefault();
+                  onToggle();
+                }
+              }}
+            />
+          </Popover.Trigger>
+        </Center>
+      </Popover.Anchor>
       <Portal>
         <Popover.Positioner>
           <Popover.Content
@@ -183,20 +190,24 @@ const MenuIcon = forwardRef(({ isOpen, ...props }, ref) => {
       bg="transparent"
       userSelect="none"
       cursor="pointer"
-      h="100%"
-      w="36px"
-      justifyContent="flex-end"
+      h="10"
+      px="2.5"
+      flexShrink={0}
+      borderRadius="md"
+      focusVisibleRing="inside"
       ref={ref}
       {...props}
     >
-      <MenuIconComposition
-        w={isOpen ? "60%" : "100%"}
-        transform={"translate3d(0, -100%, 0) rotate(0deg)"}
-      />
-      <MenuIconComposition
-        w={isOpen ? "100%" : "60%"}
-        transform={"translate3d(0, 100%, 0) rotate(0deg)"}
-      />
+      <Center pos="relative" h="100%" w="36px" justifyContent="flex-end">
+        <MenuIconComposition
+          w={isOpen ? "60%" : "100%"}
+          transform={"translate3d(0, -100%, 0) rotate(0deg)"}
+        />
+        <MenuIconComposition
+          w={isOpen ? "100%" : "60%"}
+          transform={"translate3d(0, 100%, 0) rotate(0deg)"}
+        />
+      </Center>
     </Center>
   );
 });
@@ -209,6 +220,7 @@ const MenuIconComposition = ({ ...props }) => {
       bg="ink.primary"
       pos="absolute"
       borderRadius="xs"
+      _groupHover={{ bg: "ink.muted" }}
       opacity={1}
       transition=".2s"
       willChange="transform"
