@@ -95,6 +95,11 @@ const semanticRadii = {
     l2: { value: '{radii.md}' },
 }
 
+// The switch slides and changes its colours on this one curve. In the dark mode the
+// track and the thumb trade colours, and the steep middle keeps the moment when both
+// are the same grey down to about one frame.
+const SWITCH_EASING = 'cubic-bezier(0.7, 0, 0.3, 1)'
+
 const semanticShadows = {
     glow: { value: 'rgba(255, 255, 255, 0.7) 0px 0px 76.9166px, rgba(255, 255, 255, 0.4) 0px 0px 26.3055px, rgba(255, 255, 255, 0.3) 0px 0px 13.1528px, rgb(255, 255, 255) 0px 0px 3.75793px, rgb(255, 255, 255) 0px 0px 1.87897px' },
     // The dark surface already reads as raised, so it needs no drop shadow
@@ -330,9 +335,12 @@ const config = defineConfig({
                         borderColor: 'border.subtle',
                         boxShadow: 'smallSwitchTrack',
                         cornerShape: 'round',
+                        transitionTimingFunction: SWITCH_EASING,
                     },
                     thumb: {
                         cornerShape: 'round',
+                        transitionProperty: 'translate, background-color',
+                        transitionTimingFunction: SWITCH_EASING,
                     },
                 },
                 variants: {
@@ -348,7 +356,7 @@ const config = defineConfig({
                                 scale: '1',
                                 boxShadow: 'smallSwitchThumb',
                                 _checked: {
-                                    bg: 'white',
+                                    bg: 'ink.inverted',
                                 },
                             },
                         },
