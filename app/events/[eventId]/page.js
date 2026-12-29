@@ -16,6 +16,10 @@ import { EventPageSkeleton } from "@/components/cells/PageSkeleton"
 import EventPageFrame, { eventTitleSize } from "@/components/cells/EventPageFrame"
 import { EventProvider } from "@/context/EventContext"
 
+// Only what the list of recent events shows, because whole events would fill up the
+// browser's storage and break this page
+const getRecentEvent = ({ id, name, created_at }) => ({ id, name, created_at })
+
 const Page = () => {
     const [ event, setEvent ] = useState(null)
     const { eventId } = useParams()
@@ -39,7 +43,7 @@ const Page = () => {
             // Add to recently visited
             const recentArray = typeof (recent) === 'object' ? recent : JSON.parse(recent)
             if (recentArray.some(r => r.id === data[ 0 ].id)) return
-            setRecent([ ...recentArray, data[ 0 ] ])
+            setRecent([ ...recentArray, data[ 0 ] ].map(getRecentEvent))
         } else {
             if (!isLoading && !error) setNotFound(true)
         }
