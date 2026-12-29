@@ -65,7 +65,7 @@ const HomePageSkeleton = () => (
                 </VStack>
             </SkeletonStep>
             <SkeletonStep labelWidth='50%'>
-                <Skeleton alignSelf='center' w='81%' h='3.5' borderRadius='full' cornerShape='round' />
+                <Skeleton mt='4' mx={ { base: '2', sm: '5' } } h='3.5' borderRadius='full' cornerShape='round' />
             </SkeletonStep>
             <SkeletonStep labelWidth='25%' mt='10'>
                 <Skeleton w='100%' h='12' />

@@ -19,6 +19,14 @@ import { useConfigs } from '@/context/ConfigsContext'
 import MutedButton from '../atoms/MutedButton'
 import { checkWeekStart, isDateInRange } from '@/public/utils/timeFormat'
 
+// The arrows, the weekdays and the dates all sit on these columns, so each one
+// lines up with what is above and below it
+const CALENDAR_COLUMNS = {
+    w: '100%',
+    gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
+    columnGap: '2px',
+}
+
 const Dates = () => {
     const [ dates, setDates ] = useState([])
     const [ size, setSize ] = useState(new Array(35).fill(0))
@@ -81,26 +89,16 @@ const Dates = () => {
 
     return (
         <VStack>
-            <HStack
-                justifyContent='space-between'
-                w='100%'
-                p={ 3 }
-            >
-                <Center
+            <Grid { ...CALENDAR_COLUMNS } alignItems='center' justifyItems='center' py='2.5'>
+                <MonthButton
+                    label={ context.home.input.previousMonth }
                     onClick={ monthControls.prevMonth }
                     visibility={ isPast(currentDate.date - 30) ? 'hidden' : 'visible' }
-                    cursor='pointer'
-                    transition='transform .2s'
-                    _hover={ {
-                        transform: 'scale(1.02)'
-                    } }
-                    _active={ {
-                        transform: 'scale(.98)'
-                    } }
                 >
                     <ControlIcon transform='rotate(-180deg)' />
-                </Center>
+                </MonthButton>
                 <HStack
+                    gridColumn='2 / 7'
                     fontWeight='bold'
                     fontSize={ { base: '1rem', md: '1.5rem' } }
                     pos='relative'
@@ -118,35 +116,19 @@ const Dates = () => {
                         { context.global.button.back }
                     </MutedButton>
                 </HStack>
-                <Center
-                    onClick={ monthControls.nextMonth }
-                    cursor='pointer'
-                    transition='transform .2s'
-                    _hover={ {
-                        transform: 'scale(1.05)'
-                    } }
-                    _active={ {
-                        transform: 'scale(.95)'
-                    } }
-                >
+                <MonthButton label={ context.home.input.nextMonth } onClick={ monthControls.nextMonth }>
                     <ControlIcon />
-                </Center>
-            </HStack>
-            <HStack w='100%' color='ink.muted' fontSize={ { base: '.9rem', md: '1rem' } }>
+                </MonthButton>
+            </Grid>
+            <Grid { ...CALENDAR_COLUMNS } color='ink.muted' fontSize={ { base: '.9rem', md: '1rem' } }>
                 { checkWeekStart(context.global.weekdays, configs.weekStartsOn).map((d) =>
-                    <Center w='100%' key={ d }>
+                    <Center key={ d }>
                         { d }
                     </Center>
                 ) }
-            </HStack>
+            </Grid>
             <Field.Root invalid={ Boolean(errors.dates && touched.dates) }>
-                <Grid
-                    w='100%'
-                    gridTemplateRows='repeat(5,1fr)'
-                    gridTemplateColumns='repeat(7,1fr)'
-                    gridRowGap=' 2px'
-                    gridColumnGap=' 2px'
-                >
+                <Grid { ...CALENDAR_COLUMNS } gridTemplateRows='repeat(5,1fr)' rowGap='2px'>
                     <FieldArray
                         name="dates"
                         render={ () => (
@@ -160,7 +142,8 @@ const Dates = () => {
                                         className='no-touch-action'
 
                                         w='100%'
-                                        p={ 3 }
+                                        py='3'
+                                        px='0'
                                         borderWidth='2px'
                                         borderStyle='solid'
                                         borderColor='transparent'
@@ -234,9 +217,28 @@ const Dates = () => {
     )
 }
 
+const MonthButton = ({ label, children, ...props }) => {
+    return (
+        <Center
+            as='button'
+            type='button'
+            aria-label={ label }
+            boxSize='10'
+            borderRadius='md'
+            cursor='pointer'
+            transition='background-color .2s'
+            _hover={ { bg: 'bg.track' } }
+            focusVisibleRing='outside'
+            { ...props }
+        >
+            { children }
+        </Center>
+    )
+}
+
 const ControlIcon = ({ ...props }) => {
     return (
-        <Icon as={ FaPlay } fontSize={ '32px' } color='ink.primary' userSelect='none' { ...props } />
+        <Icon as={ FaPlay } fontSize='20px' color='ink.primary' userSelect='none' { ...props } />
     )
 }
 

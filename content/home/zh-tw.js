@@ -11,7 +11,9 @@ const homeZhTw = {
         placeholder: "聖誕聚餐",
         switch: "整天",
         timezone: "時區",
-        timezoneReset: "重置"
+        timezoneReset: "重置",
+        previousMonth: "上個月",
+        nextMonth: "下個月"
     }
 }
 

@@ -144,6 +144,10 @@ const Second = () => {
 const Third = () => {
     const { values, errors, touched, setFieldValue } = useFormikContext()
     const { context } = useLang()
+    // Capturing the pointer keeps the grabbing cursor on when a drag strays off
+    // the slider. The thumbs stop the event from bubbling, so this listens on
+    // the way down.
+    const capturePointer = (pointerEvent) => pointerEvent.currentTarget.setPointerCapture(pointerEvent.pointerId)
     return (
         <Step step={ 3 } title={ context.home.input.chooseRange }
             insert={
@@ -169,7 +173,9 @@ const Third = () => {
             ) : (
                 // When is not all day mode
                 <Field.Root invalid={ Boolean(errors.range && touched.range) }>
-                    <Center w='100%'>
+                    { /* The side padding puts a thumb at either end right under
+                         the calendar's first or last column */ }
+                    <Center w='100%' mt='4' px={ { base: '2', sm: '5' } }>
                         <Slider.Root
                             id='range'
                             aria-label={ [ 'min', 'max' ] }
@@ -179,12 +185,17 @@ const Third = () => {
                             step={ 1 }
                             minStepsBetweenThumbs={ 0 }
                             onValueChange={ (details) => setFieldValue('range', details.value) }
-                            w={ { base: '81%' } }
+                            w='100%'
                         >
                             { /* v2's slider stood 14px tall with the track and
                                  thumbs centred on it; v3 sizes the row to its
                                  own 20px thumb, pushing the page down 6px */ }
-                            <Slider.Control minH='14px'>
+                            <Slider.Control
+                                minH='14px'
+                                cursor='grab'
+                                _dragging={ { cursor: 'grabbing' } }
+                                onPointerDownCapture={ capturePointer }
+                            >
                                 <Slider.Track bg='bg.track' h='12px' borderRadius='full'>
                                     <Slider.Range bg='ink.primary' />
                                 </Slider.Track>

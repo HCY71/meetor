@@ -12,6 +12,8 @@ const homeSchema = {
         switch: "string",
         timezone: "string",
         timezoneReset: "string",
+        previousMonth: "string",
+        nextMonth: "string",
     },
 }
 

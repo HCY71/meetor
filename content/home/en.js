@@ -11,7 +11,9 @@ const homeEn = {
         placeholder: "Christmas Dinner",
         switch: "All Day",
         timezone: "Timezone",
-        timezoneReset: "Reset"
+        timezoneReset: "Reset",
+        previousMonth: "Previous Month",
+        nextMonth: "Next Month"
     }
 }
 
