@@ -199,7 +199,8 @@ const buildSelectableTimeSet = (event, weekStartsOn) => {
   }
 
   const eventTimezoneOffset = getUTCOffsetDifference("UTC", event.timezone);
-  const eventTimes = getTimesFromRange(event.range);
+  // A slot is named after its start, so the event's end time is not a slot
+  const eventTimes = getTimesFromRange(event.range).slice(0, -1);
   const eventDays = reorderSunDay(event.days, weekStartsOn);
   const selectableTimes = eventTimes.flatMap((time) => {
     if (event.type === "dates") {
