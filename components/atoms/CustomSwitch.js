@@ -31,8 +31,9 @@ const CustomSwitch = ({ ...props }) => {
                 cornerShape='round'
                 h='32px'
                 w='32px'
-                transition='.2s'
-                willChange={ 'transform' }
+                // Named so it slides across during the page's fade instead of
+                // fading along with it
+                viewTransitionName='color-mode-thumb'
                 transform={ colorMode === 'light' ? 'translate(-60%, 0)' : 'translate(60%, 0)' }
             />
         </Center>
@@ -43,7 +44,7 @@ const CustomSwitch = ({ ...props }) => {
 // token instead of branching on the current mode.
 const IconTemplate = ({ as, color, ...props }) => {
     return (
-        <Center transition='color .1s' pos='absolute'  { ...props }>
+        <Center pos='absolute'  { ...props }>
             <Icon as={ as } color={ color } />
         </Center>
     )

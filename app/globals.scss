@@ -56,6 +56,20 @@ html.dark {
   }
 }
 
+// The fade between light and dark, started in components/ColorMode.js
+::view-transition-group(*) {
+  animation-duration: 0.2s;
+}
+// Elements jump straight to their new colours underneath the fade. A transition
+// of their own would run on top of it and finish later than the rest.
+:root:active-view-transition {
+  *,
+  *::before,
+  *::after {
+    transition: none;
+  }
+}
+
 .selection-area {
   background: unset;
   border: unset;
