@@ -1292,6 +1292,7 @@ const TimeLabels = ({ allDayLabel, times, usePM }) => {
 
 const GroupPopoverContent = ({ cell, whoIsAvailable, users, context }) => {
   if (!cell) return null;
+  const hasResponses = users?.length > 0;
 
   return (
     <Popover.Positioner pointerEvents="none">
@@ -1323,11 +1324,11 @@ const GroupPopoverContent = ({ cell, whoIsAvailable, users, context }) => {
         px="3"
         py="2"
         fontWeight="semibold"
-        borderBottomWidth="1px"
+        borderBottomWidth={hasResponses ? "1px" : "0"}
         borderStyle="solid"
         borderColor="border"
       >
-        {users?.length > 0 && (
+        {hasResponses && (
           <HStack gap={1}>
             <Text fontWeight="bold">
               {whoIsAvailable?.length ?? 0} / {users.length}
@@ -1337,18 +1338,20 @@ const GroupPopoverContent = ({ cell, whoIsAvailable, users, context }) => {
         )}
         <Text>{cell.label}</Text>
       </Popover.Header>
-      <Popover.Body px="3" py="2">
-        <HStack flexWrap="wrap" gap="4px">
-          {users?.map((eventUser) => (
-            <CustomTag
-              key={`${eventUser.user}-user-tag`}
-              isGhost={!whoIsAvailable?.includes(eventUser.user)}
-            >
-              {eventUser.user}
-            </CustomTag>
-          ))}
-        </HStack>
-      </Popover.Body>
+      {hasResponses && (
+        <Popover.Body px="3" py="2">
+          <HStack flexWrap="wrap" gap="4px">
+            {users.map((eventUser) => (
+              <CustomTag
+                key={`${eventUser.user}-user-tag`}
+                isGhost={!whoIsAvailable?.includes(eventUser.user)}
+              >
+                {eventUser.user}
+              </CustomTag>
+            ))}
+          </HStack>
+        </Popover.Body>
+      )}
     </Popover.Content>
     </Popover.Positioner>
   );
