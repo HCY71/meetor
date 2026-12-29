@@ -5,9 +5,9 @@ const homeEn = {
     recent: "Recent Events",
     clear: "Clear History",
     input: {
-        name: "Give your event a name",
-        chooseDates: "Choose your dates",
-        chooseRange: "Set a time range",
+        name: "Give Your Event a Name",
+        chooseDates: "Choose Your Dates",
+        chooseRange: "Set a Time Range",
         placeholder: "Christmas Dinner",
         switch: "All Day",
         timezone: "Timezone",

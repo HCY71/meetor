@@ -4,11 +4,11 @@ const eventEn = {
     ago: " ago",
     go: "Start to check your time.",
     yourName: "User: ",
-    copyLink: "Copy link",
-    share: "Share event",
+    copyLink: "Copy Link",
+    share: "Share Event",
     input: {
-        name: "Enter your name",
-        checkTime: "Check your time",
+        name: "Enter Your Name",
+        checkTime: "Check Your Time",
         placeholder: "Santa Claus"
     },
     export: "Export",
