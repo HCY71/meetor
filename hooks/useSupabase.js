@@ -57,39 +57,14 @@ const useSupabase = () => {
   const POST_USER_TIME = useCallback(async (eventId, update) => {
     if (!update.user) return;
 
-    const { data: dataFound, error: errorFound } = await supabase
-      .from("events")
-      .select("users")
-      .eq("id", eventId)
-      .single();
-
-    if (errorFound) throw errorFound;
-
-    if (
-      dataFound.users &&
-      dataFound.users.some((u) => u?.user === update.user)
-    ) {
-      const { error: updateEventError } = await supabase
-        .from("events")
-        .update({
-          users: dataFound.users.map((u) => {
-            if (u?.user === update.user) return update;
-            else return u;
-          }),
-        })
-        .eq("id", eventId);
-      setError(updateEventError);
-      if (updateEventError) throw updateEventError;
-    } else {
-      const { error: updateEventError } = await supabase
-        .from("events")
-        .update({
-          users: dataFound.users ? [...dataFound.users, update] : [update],
-        })
-        .eq("id", eventId);
-      setError(updateEventError);
-      if (updateEventError) throw updateEventError;
-    }
+    // The database changes only this person's answer, so people saving at the same moment
+    // don't overwrite each other. The function is in supabase/save_event_answer.sql.
+    const { error: saveAnswerError } = await supabase.rpc("save_event_answer", {
+      event_id: eventId,
+      answer: update,
+    });
+    setError(saveAnswerError);
+    if (saveAnswerError) throw saveAnswerError;
   }, []);
 
   const subscribeToEventUsers = useCallback((eventId, onUsersChange) => {
