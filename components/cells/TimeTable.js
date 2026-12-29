@@ -42,6 +42,8 @@ import GroupTimeSummary from "./GroupTimeSummary";
 
 
 import useSupabase from "@/hooks/useSupabase";
+import useScrollFade, { FADE_LENGTH } from "@/hooks/useScrollFade";
+import useDragScroll from "@/hooks/useDragScroll";
 import { useParams } from "next/navigation";
 import { useConfigs } from "@/context/ConfigsContext";
 import { useLang } from "@/context/LangContext";
@@ -421,6 +423,9 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
   const [focusedCellId, setFocusedCellId] = useState(null);
   const [highlightedSlotId, setHighlightedSlotId] = useState(null);
   const gridRef = useRef(null);
+  const scrollerRef = useRef(null);
+  const scrollFade = useScrollFade(scrollerRef);
+  const dragScroll = useDragScroll(scrollerRef, () => setActiveGroupCellId(null));
   const summaryHeadingRef = useRef(null);
   const summaryId = useId();
   const tableText = context.global.timeTable;
@@ -1057,13 +1062,14 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
       gridTemplateRows={`var(--time-heading-height) repeat(${rowCount}, var(--time-slot-height))`}
       gridTemplateColumns={`repeat(${columnCount}, 1fr)`}
       w="100%"
+      minW="max-content"
       h="fit-content"
       pos="relative"
-      onPointerDown={readOnly ? undefined : handlePointerDown}
-      onPointerMove={readOnly ? undefined : handlePointerMove}
+      onPointerDown={readOnly ? dragScroll.handlePointerDown : handlePointerDown}
+      onPointerMove={readOnly ? dragScroll.handlePointerMove : handlePointerMove}
       onPointerUp={readOnly ? handleGroupPointerUp : handlePointerUp}
-      onPointerCancel={readOnly ? undefined : handlePointerCancel}
-      onLostPointerCapture={readOnly ? undefined : handleLostPointerCapture}
+      onPointerCancel={readOnly ? dragScroll.endDrag : handlePointerCancel}
+      onLostPointerCapture={readOnly ? dragScroll.endDrag : handleLostPointerCapture}
       onPointerOver={readOnly ? handleGroupPointerOver : undefined}
       onPointerLeave={readOnly ? handleGroupPointerLeave : undefined}
       onFocus={handleGridFocus}
@@ -1133,8 +1139,13 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
 
   const table = (
     <VStack
+      ref={scrollerRef}
       w="100%"
       className="time-table"
+      css={{ maskImage: scrollFade }}
+      scrollPaddingInline={FADE_LENGTH}
+      cursor={readOnly && scrollFade ? "grab" : undefined}
+      _active={readOnly && scrollFade ? { cursor: "grabbing" } : undefined}
       overflowX="auto"
       pos="relative"
       p="0 4px 10px 0px"
@@ -1416,7 +1427,7 @@ const TimeCell = memo(
           borderBottomStyle={rowIndex % 2 === 0 ? "dotted" : "solid"}
           borderTopWidth={rowIndex % 2 === 0 ? "1px" : "0"}
           cursor={
-            isReadOnly ? "default" : isSelectable ? "pointer" : "not-allowed"
+            isReadOnly ? "inherit" : isSelectable ? "pointer" : "not-allowed"
           }
           // a cell outside the event's hours is too faint to show its focus ring
           _focusVisible={isSelectable ? undefined : { opacity: 1 }}
