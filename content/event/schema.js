@@ -11,6 +11,11 @@ const eventSchema = {
         checkTime: "string",
         placeholder: "string",
     },
+    loadError: {
+        title: "string",
+        description: "string",
+        retry: "string",
+    },
     export: "string",
     exportOptions: {
         csv: "string",

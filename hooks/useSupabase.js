@@ -41,7 +41,6 @@ const useSupabase = () => {
     setData(data);
     setError(error);
     setIsLoading(false);
-    if (error) throw error;
   }, []);
   const POST = useCallback(async (from, upsert) => {
     setIsLoading(true);

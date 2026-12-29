@@ -29,6 +29,21 @@ export const NotFoundNotice = ({ title, description }) => {
     )
 }
 
+export const LoadErrorNotice = ({ onRetry, isRetrying }) => {
+    const { context } = useLang()
+    return (
+        <PageNotice
+            title={ context.event.loadError.title }
+            description={ context.event.loadError.description }
+            action={
+                <CustomButton type='button' loading={ isRetrying } onClick={ onRetry }>
+                    { context.event.loadError.retry }
+                </CustomButton>
+            }
+        />
+    )
+}
+
 const PageNotice = ({ title, description, action, children }) => (
     <VStack flex='1' justify='center' w='100%' gap={ { base: '8', md: '10' } }>
         <QuestionMarkCalendar />

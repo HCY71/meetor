@@ -11,7 +11,7 @@ import useDate from "@/hooks/useDate"
 import useLocalStorage from "@/hooks/useLocalStorage"
 import { useLang } from "@/context/LangContext"
 import { useConfigs } from "@/context/ConfigsContext"
-import { NotFoundNotice } from "@/components/cells/PageNotice"
+import { LoadErrorNotice, NotFoundNotice } from "@/components/cells/PageNotice"
 import { EventPageSkeleton } from "@/components/cells/PageSkeleton"
 import EventPageFrame, { eventTitleSize } from "@/components/cells/EventPageFrame"
 import { EventProvider } from "@/context/EventContext"
@@ -27,7 +27,7 @@ const Page = () => {
     const { configs } = useConfigs()
     const [ recent, setRecent ] = useLocalStorage('meetor_recent', [])
 
-    const { GET_BY_ID, isLoading, data } = useSupabase()
+    const { GET_BY_ID, isLoading, data, error } = useSupabase()
     useEffect(() => {
         GET_BY_ID('events', eventId)
     }, [ GET_BY_ID, eventId ])
@@ -41,9 +41,13 @@ const Page = () => {
             if (recentArray.some(r => r.id === data[ 0 ].id)) return
             setRecent([ ...recentArray, data[ 0 ] ])
         } else {
-            if (!isLoading) setNotFound(true)
+            if (!isLoading && !error) setNotFound(true)
         }
-    }, [ isLoading, data ])
+    }, [ isLoading, data, error ])
+
+    // The error stays set during a retry, so the notice does not swap to the
+    // skeleton and back when the retry fails too
+    if (error) return <LoadErrorNotice onRetry={ () => GET_BY_ID('events', eventId) } isRetrying={ isLoading } />
 
     // handle event not found
     if (notFound) return <NotFoundNotice title={ context.eventNotFound.title } description={ context.eventNotFound.description } />

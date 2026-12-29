@@ -11,6 +11,11 @@ const eventEn = {
         checkTime: "Check Your Time",
         placeholder: "Santa Claus"
     },
+    loadError: {
+        title: "Couldn't Load This Event",
+        description: "Your connection may have dropped, or our server had a problem.",
+        retry: "Try Again"
+    },
     export: "Export",
     exportOptions: {
         csv: "CSV",

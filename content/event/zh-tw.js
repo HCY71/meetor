@@ -11,6 +11,11 @@ const eventZhTw = {
         checkTime: "確認你的時間",
         placeholder: "聖誕老人"
     },
+    loadError: {
+        title: "行程載入失敗",
+        description: "可能是網路斷線，或伺服器暫時出了問題。",
+        retry: "再試一次"
+    },
     export: "匯出",
     exportOptions: {
         csv: "CSV 試算表",
