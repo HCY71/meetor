@@ -3,7 +3,6 @@ const eventSchema = {
     createdAt: "string",
     ago: "string",
     go: "string",
-    yourName: "string",
     copyLink: "string",
     share: "string",
     input: {

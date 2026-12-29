@@ -39,8 +39,8 @@ const globalZhTw = {
         outsideRange: "這個時段不在行程的時間範圍內。"
     },
     donateAlert: {
-        title: "這個 本來 是 廣告 的",
-        content: "但因為我們在乎您的使用體驗，他並不是。考慮贊助我們來支持這個小專案！或是購買我們親手製作的愛心筆來支持（並沒有）"
+        title: "Meetor 沒有廣告",
+        content: "喜歡的話，可以請我喝杯咖啡。"
     },
     panel: {
         dates: "日期",
@@ -59,13 +59,13 @@ const globalZhTw = {
         jumpToBestSlots: "看最佳時段"
     },
     footer: {
-        title: "喜歡這個專案，可以考慮"
+        title: "喜歡 Meetor？"
     },
     tips: {
-        dragSelect: "你可以拖曳來多選",
-        hoverToShow: "游標移到格子查看細節",
-        tapToShow: "按住可查看細節",
-        allDay: "選擇「整天」時，不會出現時間欄位"
+        dragSelect: "拖曳可多選",
+        hoverToShow: "游標移過去看名單",
+        tapToShow: "點一下看名單",
+        allDay: "不用選時間"
     }
 }
 

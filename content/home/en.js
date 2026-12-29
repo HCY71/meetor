@@ -1,6 +1,6 @@
 const homeEn = {
     header: "One Link to\nFind a Time",
-    description: "Meetor is a free group scheduling tool. Share a link so everyone can mark when they’re free. No account needed.",
+    description: "Free. No account needed.",
     subheader: "events scheduled.",
     recent: "Recent Events",
     clear: "Clear History",

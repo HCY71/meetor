@@ -1233,29 +1233,11 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
         </Text>
       )}
 
-      {(users || user) && (
-        <HStack w="100%" gap="3" pr="4px">
-          {users && (
-            <ExportMenu
-              onExportCsv={handleExportCsv}
-              onExportJson={handleExportJson}
-            />
-          )}
-          {user && (
-            <Text
-              flex="1"
-              minW="0"
-              fontSize="xs"
-              fontWeight="normal"
-              color="ink.muted"
-              textAlign="right"
-              title={user}
-              truncate
-            >
-              {context.event.yourName}{user}
-            </Text>
-          )}
-        </HStack>
+      {users && (
+        <ExportMenu
+          onExportCsv={handleExportCsv}
+          onExportJson={handleExportJson}
+        />
       )}
     </Center>
   );

@@ -39,8 +39,8 @@ const globalEn = {
         outsideRange: "This time is outside the event's hours."
     },
     donateAlert: {
-        title: "This Could Be an Ad",
-        content: "But since we care about your experience, its not. Consider donate to support us."
+        title: "Meetor Has No Ads",
+        content: "If you like it, you can buy me a coffee."
     },
     panel: {
         dates: "Dates",
@@ -59,13 +59,13 @@ const globalEn = {
         jumpToBestSlots: "See Best Times"
     },
     footer: {
-        title: "If you love this, consider"
+        title: "Like Meetor?"
     },
     tips: {
-        dragSelect: "You can drag to multi-select",
-        hoverToShow: "Hover to show details",
-        tapToShow: "Tap to show details",
-        allDay: "In \"All Day\" mode, the time range will be ignored."
+        dragSelect: "Drag to multi-select",
+        hoverToShow: "Hover to see who",
+        tapToShow: "Tap to see who",
+        allDay: "No time range needed"
     }
 }
 

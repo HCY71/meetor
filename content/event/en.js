@@ -2,12 +2,11 @@ const eventEn = {
     hello: "Hi👋, ",
     createdAt: "Created ",
     ago: " ago",
-    go: "Start to check your time.",
-    yourName: "User: ",
+    go: "Mark when you're free.",
     copyLink: "Copy Link",
     share: "Share Event",
     input: {
-        name: "Enter Your Name",
+        name: "Your Name",
         checkTime: "Check Your Time",
         placeholder: "Old Roommate"
     },
@@ -19,9 +18,9 @@ const eventEn = {
     export: "Export",
     exportOptions: {
         csv: "CSV",
-        csvDescription: "View availability and names in Excel.",
+        csvDescription: "Opens in Excel.",
         json: "JSON",
-        jsonDescription: "Event details, time slots and original responses.",
+        jsonDescription: "All the raw data.",
         csvHeaders: ["Event", "Date / Day", "Start", "End", "Timezone", "Available", "Participants", "Available names"]
     }
 }
