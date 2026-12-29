@@ -51,7 +51,7 @@ const CustomSelect = ({ id, label, value, onChange, size = 'lg' }) => {
                         bg='bg.surface'
                         borderWidth='1px'
                         borderColor='border.subtle'
-                        borderRadius='md'
+                        borderRadius='lg'
                         boxShadow='menu'
                         p='1'
                         _motionReduce={ { animation: 'none' } }

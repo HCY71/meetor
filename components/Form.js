@@ -184,7 +184,7 @@ const Third = () => {
                                  thumbs centred on it; v3 sizes the row to its
                                  own 20px thumb, pushing the page down 6px */ }
                             <Slider.Control minH='14px'>
-                                <Slider.Track bg='bg.track' h='12px' borderRadius='md'>
+                                <Slider.Track bg='bg.track' h='12px' borderRadius='full'>
                                     <Slider.Range bg='ink.primary' />
                                 </Slider.Track>
                                 <SliderThumb index={ 0 } value={ values.range[ 0 ] } />

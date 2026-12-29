@@ -205,7 +205,7 @@ const MenuIconComposition = ({ ...props }) => {
       h="6px"
       bg="ink.primary"
       pos="absolute"
-      borderRadius="2px"
+      borderRadius="xs"
       opacity={1}
       transition=".2s"
       willChange="transform"

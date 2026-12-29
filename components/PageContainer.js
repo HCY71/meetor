@@ -12,7 +12,7 @@ const PageContainer = ({ children }) => {
     const pathname = usePathname()
     return (
         <Flex direction='column' minH='100vh' css={ { '@supports (min-height: 100svh)': { minHeight: '100svh' } } }>
-            { !isLoading && <Toaster /> }
+            { !isLoading && <Toaster containerClassName='toaster' toastOptions={ { style: { cornerShape: 'squircle', borderRadius: 'var(--chakra-radii-lg)' } } } /> }
             <Navbar loading={ isLoading } />
             <Content>
                 { isLoading ? <PageSkeleton pathname={ pathname } /> : children }

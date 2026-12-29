@@ -79,6 +79,22 @@ const semanticColors = {
     },
 }
 
+// At the same radius a squircle cuts far less off the corner than a circle, so
+// it reads as sharper. Its radius is 1.84 times the round one, which makes both
+// cut equally deep at 45 degrees and keeps nested corners parallel. Only xs
+// rounds down, because 4px opens visible gaps where the timetable's cells meet.
+// Browsers without corner-shape draw round corners and keep the round radius.
+const semanticRadii = {
+    xs: { value: { base: '2px', _squircle: '3px' } },
+    sm: { value: { base: '4px', _squircle: '7px' } },
+    md: { value: { base: '6px', _squircle: '11px' } },
+    lg: { value: { base: '8px', _squircle: '15px' } },
+
+    // Buttons, inputs and selects round their corners with l2. v3 maps it to
+    // sm; v2 drew the same controls at md.
+    l2: { value: '{radii.md}' },
+}
+
 const semanticShadows = {
     glow: { value: 'rgba(255, 255, 255, 0.7) 0px 0px 76.9166px, rgba(255, 255, 255, 0.4) 0px 0px 26.3055px, rgba(255, 255, 255, 0.3) 0px 0px 13.1528px, rgb(255, 255, 255) 0px 0px 3.75793px, rgb(255, 255, 255) 0px 0px 1.87897px' },
     // The dark surface already reads as raised, so it needs no drop shadow
@@ -91,12 +107,23 @@ const semanticShadows = {
 }
 
 const config = defineConfig({
+    conditions: {
+        squircle: '@supports (corner-shape: squircle)',
+    },
     globalCss: {
         body: {
             bg: 'bg.canvas',
             color: 'fg',
             fontFamily: 'body',
             lineHeight: '1.5',
+        },
+        // Browsers without corner-shape keep the plain round corners. Circles and
+        // pills opt back out with cornerShape round where they are drawn.
+        '*, *::before, *::after': {
+            cornerShape: 'squircle',
+        },
+        '.toaster *': {
+            cornerShape: 'round',
         },
         '*::placeholder': {
             color: { base: '#718096', _dark: 'rgba(255, 255, 255, 0.24)' },
@@ -122,11 +149,7 @@ const config = defineConfig({
         semanticTokens: {
             colors: semanticColors,
             shadows: semanticShadows,
-            // Buttons, inputs and selects round their corners with l2. v3 maps
-            // it to 4px; v2 drew the same controls at 6px.
-            radii: {
-                l2: { value: '{radii.md}' },
-            },
+            radii: semanticRadii,
         },
         recipes: {
             // v2 set buttons semibold at 16px; v3 drops to medium at 14px. v3
@@ -220,6 +243,12 @@ const config = defineConfig({
                     },
                 },
             },
+            slider: {
+                base: {
+                    track: { cornerShape: 'round' },
+                    thumb: { cornerShape: 'round' },
+                },
+            },
             nativeSelect: {
                 variants: {
                     size: {
@@ -245,8 +274,10 @@ const config = defineConfig({
                         borderStyle: 'solid',
                         borderColor: 'border.subtle',
                         boxShadow: 'switchTrack',
+                        cornerShape: 'round',
                     },
                     thumb: {
+                        cornerShape: 'round',
                         borderWidth: '1px',
                         borderStyle: 'solid',
                         borderColor: 'border.subtle',

@@ -29,7 +29,7 @@ const ExportMenu = ({ onExportCsv, onExportJson }) => {
             color="fg"
             borderWidth="1px"
             borderColor="border.subtle"
-            borderRadius="md"
+            borderRadius="lg"
             boxShadow="lg"
           >
             {[

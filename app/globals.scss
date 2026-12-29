@@ -94,7 +94,7 @@ html.dark {
 
   width: 100%;
   height: 3px;
-  border-radius: 10px;
+  border-radius: var(--chakra-radii-full);
 }
 
 .dark #nprogress .bar {
@@ -141,7 +141,7 @@ html.dark {
   height: 10px;
 }
 .time-table::-webkit-scrollbar-thumb {
-  border-radius: 12px;
+  border-radius: var(--chakra-radii-full);
   width: 12px;
   background: var(--chakra-colors-border-strong);
 }

@@ -48,6 +48,7 @@ const ShareAction = ({ icon, label, onClick }) => (
         minW='10'
         p='0'
         borderRadius='full'
+        cornerShape='round'
         aria-label={ label }
         title={ label }
         _hover={ { bg: 'ink.primary', color: 'ink.inverted' } }

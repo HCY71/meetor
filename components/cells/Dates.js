@@ -155,7 +155,7 @@ const Dates = () => {
                                         borderWidth='2px'
                                         borderStyle='solid'
                                         borderColor='transparent'
-                                        borderRadius='4px'
+                                        borderRadius='sm'
                                         color={
                                             isSelected(values.dates, formatISO(d)) ?
                                                 'ink.inverted' :

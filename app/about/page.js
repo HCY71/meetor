@@ -20,7 +20,7 @@ const AboutPage = () => {
                     <Box key={ i }>
                         <ListItem num={ '0' + (i + 1) }>{ step.title }</ListItem>
                         <BodyText mt='1' mx='1' whiteSpace='pre-line'>{ step.content }</BodyText>
-                        <Image src={ step.image } mt='2' maxW='100%' alt={ 'step' + (i + 1) + ' description' } borderRadius='8px' />
+                        <Image src={ step.image } mt='2' maxW='100%' alt={ 'step' + (i + 1) + ' description' } borderRadius='lg' />
                     </Box>
                 )) }
             </Box>
@@ -28,7 +28,7 @@ const AboutPage = () => {
             <H1>{ context.about.aboutAuthor }</H1>
             <Box display='flex' mt='5' gap={ { base: '8', md: '10' } }>
                 <Box>
-                    <Image src="./author-portrait.webp" alt="portrait of Erkin Hsu" w={ '120px' } h={ '120px' } borderRadius='full' />
+                    <Image src="./author-portrait.webp" alt="portrait of Erkin Hsu" w={ '120px' } h={ '120px' } borderRadius='full' cornerShape='round' />
                 </Box>
                 <Box>
                     <Box display='flex' flexDir={ { base: 'column', md: 'row' } } gap='2' alignItems={ { base: 'start', md: 'end' } }>
@@ -39,7 +39,7 @@ const AboutPage = () => {
                     <Box display='flex' gap='3' mt='5' alignSelf='end'>
                         { author.links.map((link) => (
                             <Link key={ link.label } href={ link.url } rel="noopener noreferrer" target="_blank" _hover={ { textDecor: 'none', transform: 'scale(1.03)' } } transition='.2s' onClick={ () => GAclickEvent('about_page', link.label.toLowerCase()) }>
-                                <Box fontWeight='bold' border='solid 1px' borderColor='ink.primary' fontSize='14px' p='6px 12px' borderRadius='5px' className="link-button">{ link.label } <Box as={ 'span' } transition='.2s' display='inline-block'>➚</Box></Box>
+                                <Box fontWeight='bold' border='solid 1px' borderColor='ink.primary' fontSize='14px' p='6px 12px' borderRadius='md' className="link-button">{ link.label } <Box as={ 'span' } transition='.2s' display='inline-block'>➚</Box></Box>
                             </Link>
                         )) }
                     </Box>

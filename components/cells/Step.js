@@ -31,7 +31,8 @@ const Title = ({ step, children, isDisable }) => {
     return (
         <HStack display={ isDisable ? 'none' : 'flex' }>
             <Center
-                borderRadius='50%'
+                borderRadius='full'
+                cornerShape='round'
                 bg='ink.primary'
                 color='ink.inverted'
                 w='30px'
