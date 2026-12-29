@@ -81,7 +81,7 @@ const First = ({ inputRef, openModal }) => {
                             <Submit size='md' h='9' flexShrink={ 0 } />
                         </HStack>
                         <Field.ErrorText>
-                            { errors.name }
+                            { context.event.input.error }
                         </Field.ErrorText>
                     </Field.Root>
                 ) }

@@ -8,7 +8,8 @@ const eventEn = {
     input: {
         name: "Your Name",
         checkTime: "Check Your Time",
-        placeholder: "Old Roommate"
+        placeholder: "Old Roommate",
+        error: "We missed your name."
     },
     loadError: {
         title: "Couldn't Load This Event",

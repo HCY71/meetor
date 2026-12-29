@@ -14,6 +14,11 @@ const homeSchema = {
         timezoneReset: "string",
         previousMonth: "string",
         nextMonth: "string",
+        errors: {
+            name: "string",
+            dates: "string",
+            range: "string",
+        },
     },
 }
 

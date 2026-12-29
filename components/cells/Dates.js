@@ -216,7 +216,7 @@ const Dates = () => {
                     />
                 </Grid>
                 <Field.ErrorText>
-                    { errors.dates }
+                    { context.home.input.errors.dates }
                 </Field.ErrorText>
             </Field.Root>
         </VStack >

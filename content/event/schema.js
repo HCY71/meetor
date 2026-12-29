@@ -9,6 +9,7 @@ const eventSchema = {
         name: "string",
         checkTime: "string",
         placeholder: "string",
+        error: "string",
     },
     loadError: {
         title: "string",

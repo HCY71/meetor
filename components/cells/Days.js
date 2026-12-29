@@ -96,7 +96,7 @@ const Days = () => {
             </HStack>
 
             <Field.ErrorText>
-                { errors.days }
+                { context.home.input.errors.dates }
             </Field.ErrorText>
         </Field.Root>
     )

@@ -130,7 +130,7 @@ const First = () => {
                     onChange={ handleChange }
                 />
                 <Field.ErrorText>
-                    { errors.name }
+                    { context.home.input.errors.name }
                 </Field.ErrorText>
             </Field.Root>
         </Step>
@@ -214,7 +214,7 @@ const Third = () => {
                     </Center>
                     { /* clears the hours drawn under the thumbs */ }
                     <Field.ErrorText mt='10'>
-                        { errors.range }
+                        { context.home.input.errors.range }
                     </Field.ErrorText>
                 </Field.Root>
             ) }

@@ -13,7 +13,12 @@ const homeZhTw = {
         timezone: "時區",
         timezoneReset: "重置",
         previousMonth: "上個月",
-        nextMonth: "下個月"
+        nextMonth: "下個月",
+        errors: {
+            name: "幫行程取個名字吧。",
+            dates: "至少選一天。",
+            range: "開始和結束時間不能一樣。"
+        }
     }
 }
 

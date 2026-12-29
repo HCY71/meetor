@@ -13,7 +13,12 @@ const homeEn = {
         timezone: "Timezone",
         timezoneReset: "Reset",
         previousMonth: "Previous Month",
-        nextMonth: "Next Month"
+        nextMonth: "Next Month",
+        errors: {
+            name: "Give it a name.",
+            dates: "Choose at least a day.",
+            range: "The start time and the end time should not be the same."
+        }
     }
 }
 
