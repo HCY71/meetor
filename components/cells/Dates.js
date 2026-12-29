@@ -162,7 +162,6 @@ const Dates = () => {
 
                                         cursor={ isPast(addDays(d, 1)) ? 'not-allowed' : 'pointer' }
                                         userSelect='none'
-                                        transition='.2s'
                                         _hover={ isSelected(values.dates, formatISO(d)) || isPast(addDays(d, 1)) ? undefined : { bg: 'bg.track' } }
                                         focusVisibleRing='outside'
                                         _focusVisible={ { zIndex: 1 } }
@@ -226,7 +225,6 @@ const MonthButton = ({ label, children, ...props }) => {
             boxSize='10'
             borderRadius='md'
             cursor='pointer'
-            transition='background-color .2s'
             _hover={ { bg: 'bg.track' } }
             focusVisibleRing='outside'
             { ...props }

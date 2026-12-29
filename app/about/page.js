@@ -46,8 +46,8 @@ const AboutPage = () => {
                     <Link href={ `mailto:${author.email}` } fontWeight='bold' rel="noopener noreferrer" target="_blank" mt='2' display='block'>{ author.email }</Link>
                     <Box display='flex' gap='3' mt='5' alignSelf='end'>
                         { author.links.map((link) => (
-                            <Link key={ link.label } href={ link.url } rel="noopener noreferrer" target="_blank" _hover={ { textDecor: 'none' } } onClick={ () => GAclickEvent('about_page', link.label.toLowerCase()) }>
-                                <Box fontWeight='bold' border='solid 1px' borderColor='ink.primary' fontSize='14px' p='6px 12px' borderRadius='md' transition='background-color .2s' _hover={ { bg: 'bg.track' } } className="link-button">{ link.label } <Box as={ 'span' } transition='.2s' display='inline-block'>➚</Box></Box>
+                            <Link key={ link.label } href={ link.url } rel="noopener noreferrer" target="_blank" textDecor='none' _hover={ { textDecor: 'none' } } onClick={ () => GAclickEvent('about_page', link.label.toLowerCase()) }>
+                                <Box fontWeight='bold' border='solid 1px' borderColor='ink.primary' fontSize='14px' p='6px 12px' borderRadius='md' transition='background-color .15s' _hover={ { bg: 'bg.track' } } className="link-button">{ link.label } <Box as={ 'span' } transition='.15s' display='inline-block'>➚</Box></Box>
                             </Link>
                         )) }
                     </Box>

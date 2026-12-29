@@ -171,7 +171,14 @@ const SideBar = () => {
               borderStyle="solid"
               borderColor="border"
             >
-              <Box asChild fontWeight="bold" textUnderlineOffset="3px" _hover={{ textDecoration: "underline" }}>
+              <Box
+                asChild
+                fontWeight="bold"
+                textDecoration="underline"
+                textDecorationColor="transparent"
+                textUnderlineOffset="3px"
+                _hover={{ textDecorationColor: "currentColor" }}
+              >
                 <Link href="/about" rel="noopener noreferrer" onClick={onClose}>
                   {`${context.global.settings.about}`}
                 </Link>
@@ -222,7 +229,7 @@ const MenuIconComposition = ({ ...props }) => {
       borderRadius="xs"
       _groupHover={{ bg: "ink.muted" }}
       opacity={1}
-      transition=".2s"
+      transition=".15s"
       willChange="transform"
       {...props}
     />

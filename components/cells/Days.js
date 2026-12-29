@@ -63,7 +63,6 @@ const Days = () => {
                                     onClick={ (e) => handleKeyboardClick(e, day) }
                                     bg={ isSelected(values.days, day) ? 'ink.primary' : 'transparent' }
                                     color={ isSelected(values.days, day) ? 'ink.inverted' : 'ink.primary' }
-                                    transition='.2s'
                                     fontSize={ { base: '.875rem', md: '1rem' } }
 
                                     onPointerDown={ (e) => {

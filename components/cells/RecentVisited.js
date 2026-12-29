@@ -72,8 +72,11 @@ const RecentVisited = () => {
                                     fontSize='sm'
                                     fontWeight='semibold'
                                     overflowWrap='anywhere'
+                                    textDecoration='underline'
+                                    textDecorationColor='transparent'
                                     textUnderlineOffset='2px'
-                                    _groupHover={ { textDecoration: 'underline' } }
+                                    transition='text-decoration-color .15s'
+                                    _groupHover={ { textDecorationColor: 'currentColor' } }
                                 >
                                     { event.name }
                                 </Text>

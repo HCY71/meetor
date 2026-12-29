@@ -106,6 +106,14 @@ const semanticShadows = {
     lg: { value: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)' },
 }
 
+// Every control answers a hover at the same speed, and a press a little faster
+const controlTransition = {
+    transitionProperty: 'background-color, border-color, color, text-decoration-color, transform',
+    transitionDuration: 'fast',
+    _active: { transitionDuration: 'faster' },
+    _motionReduce: { transition: 'none' },
+}
+
 const config = defineConfig({
     conditions: {
         squircle: '@supports (corner-shape: squircle)',
@@ -122,6 +130,7 @@ const config = defineConfig({
         '*, *::before, *::after': {
             cornerShape: 'squircle',
         },
+        'a, button, [role=option], [role=menuitem]': controlTransition,
         '.toaster *': {
             cornerShape: 'round',
         },
@@ -159,6 +168,8 @@ const config = defineConfig({
                 base: {
                     fontWeight: 'semibold',
                     flexShrink: '1',
+                    // Replaces the slower transition v3 gives its buttons
+                    ...controlTransition,
                 },
                 variants: {
                     size: {
@@ -203,12 +214,15 @@ const config = defineConfig({
                 },
             },
             // v2 links inherited their colour and underlined solidly on hover;
-            // v3 tints them and draws a faint, offset underline
+            // v3 tints them and draws a faint, offset underline. The underline is
+            // always there but transparent, because only its colour can fade.
             link: {
                 variants: {
                     variant: {
                         plain: {
                             color: 'inherit',
+                            textDecoration: 'underline',
+                            textDecorationColor: 'transparent',
                             _hover: {
                                 textUnderlineOffset: 'auto',
                                 textDecorationColor: 'currentColor',
