@@ -36,7 +36,8 @@ const globalEn = {
         nameFirst: "Fill your name first.",
         emptyForm: "You missed some fields.",
         selectPast: "The past has passed by.",
-        outsideRange: "This time is outside the event's hours."
+        outsideRange: "This time is outside the event's hours.",
+        saveError: "Your times weren't saved."
     },
     donateAlert: {
         title: "Meetor Has No Ads",

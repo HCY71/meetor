@@ -440,6 +440,30 @@ const groupCellFocusStyles = {
   "&[data-slot-highlighted]::after": { borderWidth: "2px" },
 };
 
+const SAVE_TOAST_ID = "save-answer";
+
+const SaveErrorMessage = ({ text, retryLabel, onRetry }) => (
+  <HStack gap="3">
+    <span>{text}</span>
+    <Box
+      as="button"
+      type="button"
+      onClick={onRetry}
+      fontWeight="semibold"
+      textDecoration="underline"
+      textUnderlineOffset="3px"
+      cursor="pointer"
+      minH="6"
+      flexShrink={0}
+      _hover={{ textDecorationThickness: "2px" }}
+      focusVisibleRing="outside"
+      focusRingColor="currentColor"
+    >
+      {retryLabel}
+    </Box>
+  </HStack>
+);
+
 const TimeTable = ({ readOnly, user, onShowGroup }) => {
   const event = useEvent();
   const { eventId } = useParams();
@@ -663,6 +687,9 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
 
   useEffect(() => subscribeToEventUsers(eventId, setResponses), [subscribeToEventUsers, eventId]);
 
+  // The message about an unsaved answer stays until it is saved or the page is left
+  useEffect(() => () => toast.dismiss(SAVE_TOAST_ID), []);
+
   useEffect(() => {
     if (!readOnly) setActiveGroupCellId(null);
   }, [readOnly]);
@@ -686,12 +713,33 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
   const persistSelection = useCallback(
     (nextSelection) => {
       if (!user) return;
-      const answer = { user, time: [...nextSelection], timezone };
-      // Marks the answer as one that isSavedOneDayLate does not have to correct
-      if (event.type === "days") answer.hasUTCDays = true;
-      void POST_USER_TIME(eventId, answer);
+
+      const saveAnswer = async (selection) => {
+        const answer = { user, time: [...selection], timezone };
+        // Marks the answer as one that isSavedOneDayLate does not have to correct
+        if (event.type === "days") answer.hasUTCDays = true;
+
+        try {
+          await POST_USER_TIME(eventId, answer);
+          toast.dismiss(SAVE_TOAST_ID);
+        } catch {
+          toast.error(
+            <SaveErrorMessage
+              text={context.global.toast.saveError}
+              retryLabel={context.event.loadError.retry}
+              onRetry={() => {
+                toast.loading(context.global.toast.loading, { id: SAVE_TOAST_ID });
+                saveAnswer(selectedTimeRef.current);
+              }}
+            />,
+            { id: SAVE_TOAST_ID, duration: Infinity },
+          );
+        }
+      };
+
+      void saveAnswer(nextSelection);
     },
-    [POST_USER_TIME, event.type, eventId, timezone, user],
+    [POST_USER_TIME, context, event.type, eventId, timezone, user],
   );
 
   const commitSelection = useCallback(

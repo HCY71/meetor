@@ -63,32 +63,32 @@ const useSupabase = () => {
       .eq("id", eventId)
       .single();
 
-    if (!errorFound && update.user) {
-      if (
-        dataFound.users &&
-        dataFound.users.some((u) => u?.user === update.user)
-      ) {
-        const { error: updateEventError } = await supabase
-          .from("events")
-          .update({
-            users: dataFound.users.map((u) => {
-              if (u?.user === update.user) return update;
-              else return u;
-            }),
-          })
-          .eq("id", eventId);
-        setError(updateEventError);
-        if (updateEventError) throw updateEventError;
-      } else {
-        const { error: updateEventError } = await supabase
-          .from("events")
-          .update({
-            users: dataFound.users ? [...dataFound.users, update] : [update],
-          })
-          .eq("id", eventId);
-        setError(updateEventError);
-        if (updateEventError) throw updateEventError;
-      }
+    if (errorFound) throw errorFound;
+
+    if (
+      dataFound.users &&
+      dataFound.users.some((u) => u?.user === update.user)
+    ) {
+      const { error: updateEventError } = await supabase
+        .from("events")
+        .update({
+          users: dataFound.users.map((u) => {
+            if (u?.user === update.user) return update;
+            else return u;
+          }),
+        })
+        .eq("id", eventId);
+      setError(updateEventError);
+      if (updateEventError) throw updateEventError;
+    } else {
+      const { error: updateEventError } = await supabase
+        .from("events")
+        .update({
+          users: dataFound.users ? [...dataFound.users, update] : [update],
+        })
+        .eq("id", eventId);
+      setError(updateEventError);
+      if (updateEventError) throw updateEventError;
     }
   }, []);
 

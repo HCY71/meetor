@@ -29,6 +29,7 @@ const globalSchema = {
         emptyForm: "string",
         selectPast: "string",
         outsideRange: "string",
+        saveError: "string",
     },
     donateAlert: {
         title: "string",
