@@ -8,7 +8,7 @@ import {
 const Step = ({ step, title, children, isDisable = false, insert, htmlFor, ...props }) => {
     if (insert) return (
         <VStack w='100%' alignItems='flex-start' { ...props }>
-            <HStack>
+            <HStack w='100%' justify='space-between'>
                 <Title step={ step } isDisable={ isDisable } htmlFor={ htmlFor }>
                     { title }
                 </Title>

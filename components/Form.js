@@ -1,7 +1,6 @@
 import { useEffect } from "react"
 import {
     VStack,
-    HStack,
     Slider,
     Field,
     Center,
@@ -151,16 +150,13 @@ const Third = () => {
     return (
         <Step step={ 3 } title={ context.home.input.chooseRange }
             insert={
-                <HStack>
-                    <Center>|</Center>
-                    <ChakraSwitch
-                        label={ context.home.input.switch }
-                        name='allDay'
-                        checked={ values.allDay }
-                        onCheckedChange={ (details) => setFieldValue('allDay', details.checked) }
-                        size={ { base: 'lg', md: 'md' } }
-                    />
-                </HStack>
+                <ChakraSwitch
+                    label={ context.home.input.switch }
+                    name='allDay'
+                    checked={ values.allDay }
+                    onCheckedChange={ (details) => setFieldValue('allDay', details.checked) }
+                    size={ { base: 'lg', md: 'md' } }
+                />
             }
         >
             { values.allDay ? (
