@@ -156,13 +156,14 @@ const Dates = () => {
                                         fontWeight={
                                             isToday(d) ? 'bold' : 'normal'
                                         }
-                                        bg={ isSelected(values.dates, formatISO(d)) ? 'ink.primary' : 'transparent' }
+                                        bg='transparent'
+                                        _before={ { inset: '-2px' } }
                                         textAlign='center'
                                         key={ d }
 
                                         cursor={ isPast(addDays(d, 1)) ? 'not-allowed' : 'pointer' }
                                         userSelect='none'
-                                        _hover={ isSelected(values.dates, formatISO(d)) || isPast(addDays(d, 1)) ? undefined : { bg: 'bg.track' } }
+                                        _hover={ isPast(addDays(d, 1)) ? undefined : { bg: 'bg.track' } }
                                         focusVisibleRing='outside'
                                         _focusVisible={ { zIndex: 1 } }
                                         onClick={ (e) => handleKeyboardClick(e, d) }

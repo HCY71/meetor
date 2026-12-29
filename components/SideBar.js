@@ -248,7 +248,13 @@ const Template = ({ title, children, center }) => {
 
 const Toggle = ({ isGhost, onClick, children }) => {
   return (
-    <CustomButton w="100%" ghost={isGhost} onClick={onClick}>
+    <CustomButton
+      ghost
+      w="100%"
+      aria-pressed={!isGhost}
+      color={isGhost ? "ink.primary" : "ink.inverted"}
+      onClick={onClick}
+    >
       {children}
     </CustomButton>
   );

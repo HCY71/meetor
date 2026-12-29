@@ -110,8 +110,39 @@ const semanticShadows = {
 const controlTransition = {
     transitionProperty: 'background-color, border-color, color, text-decoration-color, transform',
     transitionDuration: 'fast',
+    // The text of a selected control switches in one step, halfway through the
+    // fade of its fill. If it faded too, both would pass through the same grey and
+    // the text would blink out.
+    '&:is([aria-pressed], [role=tab])': {
+        transitionProperty: 'background-color, transform, color',
+        transitionDuration: '0.15s, 0.15s, 0.1s',
+        transitionTimingFunction: 'ease, ease, steps(2, jump-none)',
+    },
     _active: { transitionDuration: 'faster' },
     _motionReduce: { transition: 'none' },
+}
+
+// The fill of every selected date, day, tab and toggle. It is a layer that fades
+// its opacity, because Chromium sometimes draws one more frame of a finished
+// background colour fade in the starting colour: black, light, then black again.
+const selectedFill = {
+    position: 'relative',
+    isolation: 'isolate',
+    _before: {
+        content: '""',
+        position: 'absolute',
+        // Reaches over the control's 1px border
+        inset: '-1px',
+        zIndex: '-1',
+        borderRadius: 'inherit',
+        bg: 'ink.primary',
+        opacity: '0',
+        transition: 'opacity 0.1s linear',
+        _motionReduce: { transition: 'none' },
+    },
+    '&:is([aria-pressed=true], [aria-selected=true])::before': {
+        opacity: '1',
+    },
 }
 
 const config = defineConfig({
@@ -131,6 +162,7 @@ const config = defineConfig({
             cornerShape: 'squircle',
         },
         'a, button, [role=option], [role=menuitem]': controlTransition,
+        '[aria-pressed], [role=tab]': selectedFill,
         '.toaster *': {
             cornerShape: 'round',
         },
@@ -362,9 +394,17 @@ const config = defineConfig({
                                 borderStyle: 'solid',
                                 borderColor: 'border.subtle',
                                 _selected: {
-                                    bg: 'ink.primary',
                                     color: 'ink.inverted',
                                     borderColor: 'ink.primary',
+                                    // Stays under the fill, or the tab would turn
+                                    // lighter for a moment before it turns black
+                                    _hover: { bg: 'bg.track' },
+                                },
+                                // The pale text of an unselected tab would blink out
+                                // against a fading fill, so the old tab clears at once
+                                '&[aria-selected=false]': {
+                                    transitionProperty: 'background-color',
+                                    _before: { transition: 'none' },
                                 },
                                 '&:not([aria-selected=true], [aria-disabled=true])': {
                                     _hover: {

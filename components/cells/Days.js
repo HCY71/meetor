@@ -56,11 +56,11 @@ const Days = () => {
                                     fontWeight={ isSelected(values.days, day) ? 'bold' : (today.day === day ? 'bold' : 'normal') }
                                     cursor='pointer'
                                     userSelect='none'
-                                    _hover={ isSelected(values.days, day) ? undefined : { bg: 'bg.track' } }
+                                    _hover={ { bg: 'bg.track' } }
                                     { ...pressEffect }
                                     focusVisibleRing='outside'
                                     onClick={ (e) => handleKeyboardClick(e, day) }
-                                    bg={ isSelected(values.days, day) ? 'ink.primary' : 'transparent' }
+                                    bg='transparent'
                                     color={ isSelected(values.days, day) ? 'ink.inverted' : 'ink.primary' }
                                     fontSize={ { base: '.875rem', md: '1rem' } }
 
