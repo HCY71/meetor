@@ -57,6 +57,7 @@ const First = ({ inputRef, openModal }) => {
         <Step
             step={ 1 }
             title={ context.event.input.name }
+            htmlFor='name'
             mt='3'
             mb={ { base: '3', md: '4' } }
             gap='1.5'
@@ -71,7 +72,6 @@ const First = ({ inputRef, openModal }) => {
                         <HStack as='form' w='100%' onSubmit={ handleSubmit }>
                             <CustomInput
                                 id='name'
-                                aria-label={ context.event.input.name }
                                 placeholder={ context.event.input.placeholder }
                                 onChange={ handleChange }
                                 ref={ inputRef }

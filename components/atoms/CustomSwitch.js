@@ -8,7 +8,21 @@ import { BsSunFill, BsFillMoonFill } from 'react-icons/bs'
 const CustomSwitch = ({ ...props }) => {
     const { colorMode } = useColorMode()
     return (
-        <Center bg='bg.track' w='80px' borderRadius='full' cornerShape='round' p={ 1 } pos='relative' cursor='pointer' { ...props }>
+        <Center
+            as='button'
+            type='button'
+            role='switch'
+            aria-checked={ colorMode === 'dark' }
+            bg='bg.track'
+            w='80px'
+            borderRadius='full'
+            cornerShape='round'
+            p={ 1 }
+            pos='relative'
+            cursor='pointer'
+            focusVisibleRing='outside'
+            { ...props }
+        >
             <IconTemplate as={ BsSunFill } color='accent' left='2' opacity={ colorMode === 'light' ? 0 : 1 } />
             <IconTemplate as={ BsFillMoonFill } color='ink.primary' right='2' opacity={ colorMode === 'light' ? 1 : 0 } />
             <Center

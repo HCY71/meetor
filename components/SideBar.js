@@ -82,6 +82,7 @@ const SideBar = () => {
                 <CustomSwitch
                   onClick={toggleColorMode}
                   boxShadow="switchTrack"
+                  aria-label={context.global.settings.theme}
                 />
                 {/* <CustomButton
                                     ghost={ !configs.useSystemColorMode }

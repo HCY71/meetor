@@ -24,6 +24,12 @@ const Days = () => {
     const isSelected = (from, check) => {
         return from.includes(check)
     }
+    // Enter and Space arrive as a click with no pointer behind it. A real press
+    // is already handled on pointer down, where a drag can start.
+    const handleKeyboardClick = (clickEvent, day) => {
+        if (clickEvent.detail !== 0) return
+        setSelectedDays(prev => prev.includes(day) ? prev.filter(t => t !== day) : [ ...prev, day ])
+    }
     return (
         <Field.Root invalid={ Boolean(errors.days && touched.days) }>
 
@@ -34,6 +40,9 @@ const Days = () => {
                         <>
                             { checkWeekStart(dayOptions, configs.weekStartsOn).map(day => (
                                 <Center
+                                    as='button'
+                                    type='button'
+                                    aria-pressed={ isSelected(values.days, day) }
                                     className='no-touch-action'
                                     id={ day }
                                     key={ day }
@@ -50,6 +59,8 @@ const Days = () => {
                                     _active={ {
                                         transform: 'scale(.97)'
                                     } }
+                                    focusVisibleRing='outside'
+                                    onClick={ (e) => handleKeyboardClick(e, day) }
                                     bg={ isSelected(values.days, day) ? 'ink.primary' : 'transparent' }
                                     color={ isSelected(values.days, day) ? 'ink.inverted' : 'ink.primary' }
                                     transition='.2s'

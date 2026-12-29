@@ -112,7 +112,7 @@ const First = () => {
     const { errors, touched, handleChange } = useFormikContext()
     const { context } = useLang()
     return (
-        <Step step={ 1 } title={ context.home.input.name }>
+        <Step step={ 1 } title={ context.home.input.name } htmlFor='name'>
             <Field.Root invalid={ Boolean(errors.name && touched.name) }>
                 <CustomInput
                     id={ 'name' }
@@ -132,7 +132,7 @@ const Second = () => {
     return (
         <Step step={ 2 } title={ context.home.input.chooseDates } >
             <CustomTabs
-                onMouseDown={ [ () => setFieldValue('type', 'dates'), () => setFieldValue('type', 'days') ] }
+                onChange={ (index) => setFieldValue('type', index === 0 ? 'dates' : 'days') }
                 tab={ [ context.global.panel.dates, context.global.panel.days ] }
                 panel={ [ <Dates key='dates' />, <Days key='days' /> ] }
                 tips={ [ context.global.tips.dragSelect, context.global.tips.dragSelect ] }
@@ -149,8 +149,8 @@ const Third = () => {
             insert={
                 <HStack>
                     <Center>|</Center>
-                    <Center>{ context.home.input.switch }</Center>
                     <ChakraSwitch
+                        label={ context.home.input.switch }
                         name='allDay'
                         checked={ values.allDay }
                         onCheckedChange={ (details) => setFieldValue('allDay', details.checked) }
@@ -219,7 +219,7 @@ const Forth = () => {
     // if all day mode, skip this step
     if (values.allDay) return null
     return (
-        <Step step={ 4 } title={ context.home.input.timezone } mt='10'>
+        <Step step={ 4 } title={ context.home.input.timezone } htmlFor='timezone' mt='10'>
             <CustomSelect
                 id='timezone'
                 label={ context.home.input.timezone }

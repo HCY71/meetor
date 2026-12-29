@@ -67,6 +67,18 @@ const Dates = () => {
         return values.includes(date)
     }
 
+    // Enter and Space arrive as a click with no pointer behind it. A real press
+    // is already handled on pointer down, where a drag can start.
+    const handleKeyboardClick = (clickEvent, day) => {
+        if (clickEvent.detail !== 0) return
+        if (isPast(addDays(day, 1))) {
+            handlePast()
+            return
+        }
+        const date = formatISO(day)
+        setSelectedDates(prev => prev.includes(date) ? prev.filter(t => t !== date) : [ ...prev, date ])
+    }
+
     return (
         <VStack>
             <HStack
@@ -141,6 +153,10 @@ const Dates = () => {
                             <>
                                 { dates.length && dates.map(d =>
                                     <GridItem
+                                        as='button'
+                                        type='button'
+                                        aria-pressed={ isSelected(values.dates, formatISO(d)) }
+                                        aria-disabled={ isPast(addDays(d, 1)) || undefined }
                                         className='no-touch-action'
 
                                         w='100%'
@@ -165,6 +181,9 @@ const Dates = () => {
                                         userSelect='none'
                                         transition='.2s'
                                         _hover={ isSelected(values.dates, formatISO(d)) || isPast(addDays(d, 1)) ? undefined : { bg: 'bg.track' } }
+                                        focusVisibleRing='outside'
+                                        _focusVisible={ { zIndex: 1 } }
+                                        onClick={ (e) => handleKeyboardClick(e, d) }
                                         onPointerDown={
                                             !isPast(addDays(d, 1)) ?
                                                 (e) => {

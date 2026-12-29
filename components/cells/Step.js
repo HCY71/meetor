@@ -5,11 +5,11 @@ import {
     Center,
 } from '@chakra-ui/react'
 
-const Step = ({ step, title, children, isDisable = false, insert, ...props }) => {
+const Step = ({ step, title, children, isDisable = false, insert, htmlFor, ...props }) => {
     if (insert) return (
         <VStack w='100%' alignItems='flex-start' { ...props }>
             <HStack>
-                <Title step={ step } isDisable={ isDisable }>
+                <Title step={ step } isDisable={ isDisable } htmlFor={ htmlFor }>
                     { title }
                 </Title>
                 { insert }
@@ -19,7 +19,7 @@ const Step = ({ step, title, children, isDisable = false, insert, ...props }) =>
     )
     return (
         <VStack w='100%' alignItems='flex-start' { ...props }>
-            <Title step={ step } isDisable={ isDisable }>
+            <Title step={ step } isDisable={ isDisable } htmlFor={ htmlFor }>
                 { title }
             </Title>
             { children }
@@ -27,9 +27,9 @@ const Step = ({ step, title, children, isDisable = false, insert, ...props }) =>
     )
 }
 
-const Title = ({ step, children, isDisable }) => {
+const Title = ({ step, children, isDisable, htmlFor }) => {
     return (
-        <HStack display={ isDisable ? 'none' : 'flex' }>
+        <HStack as={ htmlFor ? 'label' : 'div' } htmlFor={ htmlFor } display={ isDisable ? 'none' : 'flex' }>
             <Center
                 borderRadius='full'
                 cornerShape='round'
