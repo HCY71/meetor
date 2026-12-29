@@ -165,19 +165,24 @@ const SideBar = () => {
               </Center>
             </Popover.Body>
             <Popover.Footer
-              px="3"
-              py="2"
+              p="0"
+              pt="2"
               borderTopWidth="1px"
               borderStyle="solid"
               borderColor="border"
             >
+              {/* The empty layer reaches over the gap around the row, so a click
+                  anywhere between the divider and the panel's edge opens the link */}
               <Box
                 asChild
+                w="full"
+                px="3"
+                py="2"
                 fontWeight="bold"
-                textDecoration="underline"
-                textDecorationColor="transparent"
-                textUnderlineOffset="3px"
-                _hover={{ textDecorationColor: "currentColor" }}
+                borderRadius="md"
+                focusVisibleRing="inside"
+                _hover={{ bg: "bg.track" }}
+                _before={{ content: '""', pos: "absolute", inset: "-2" }}
               >
                 <Link href="/about" rel="noopener noreferrer" onClick={onClose}>
                   {`${context.global.settings.about}`}
