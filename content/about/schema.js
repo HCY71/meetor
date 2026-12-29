@@ -1,13 +1,24 @@
 const aboutSchema = {
-    description: "string",
-    meetorOverview: "string",
-    meetorOverviewDescription: "string",
-    howToUse: "string",
-    meetorSteps: [
+    whatIsIt: {
+        title: "string",
+        content: "string",
+    },
+    howToUse: {
+        title: "string",
+        steps: [
+            {
+                title: "string",
+                content: "string",
+                image: "string",
+            },
+        ],
+    },
+    questions: [
         {
             title: "string",
             content: "string",
-            image: "string",
+            link: "string?",
+            linkNote: "string?",
         },
     ],
     aboutAuthor: "string",

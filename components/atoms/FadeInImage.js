@@ -3,7 +3,7 @@ import { Box, Image } from '@chakra-ui/react'
 
 // width and height are the file's own size. The browser reserves the image's
 // room from them before the file arrives, so nothing below it moves.
-const FadeInImage = ({ src, alt, width, height, borderRadius, cornerShape, ...props }) => {
+const FadeInImage = ({ src, alt, width, height, loading, borderRadius, cornerShape, ...props }) => {
     const [ isLoaded, setIsLoaded ] = useState(false)
     const showImage = () => setIsLoaded(true)
     // A cached file can finish before React attaches onLoad
@@ -25,6 +25,7 @@ const FadeInImage = ({ src, alt, width, height, borderRadius, cornerShape, ...pr
                 alt={ alt }
                 htmlWidth={ width }
                 htmlHeight={ height }
+                loading={ loading }
                 maxW='100%'
                 h='auto'
                 borderRadius={ borderRadius }

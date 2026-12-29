@@ -13,6 +13,11 @@ import { initGA, logPageView } from '@/public/utils/GA'
 import introConsole from '@/lib/introConsole'
 import { seo } from '@/content'
 
+// Runs before the first paint, so the about page opens in the saved language
+// instead of flashing English first. A visitor without a saved language gets the
+// default, which needs no attribute.
+const APPLY_SAVED_LANGUAGE = `try { document.documentElement.dataset.language = JSON.parse(localStorage.getItem('meetor_configs')).lang } catch {}`
+
 export default function RootLayout({ children }) {
   useProgress()
 
@@ -32,6 +37,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning={ true }>
       <head>
+        <script dangerouslySetInnerHTML={ { __html: APPLY_SAVED_LANGUAGE } } />
         { /* Browser chrome colour on mobile. The dark value matches bg.canvas
              so the address bar does not flash a lighter shade than the page */ }
         <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)" />

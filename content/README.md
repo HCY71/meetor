@@ -23,12 +23,14 @@ the rest of the app reads content from:
   `/api/static` route serves `contentByLanguage[lang]` from here.
 - `seo` and `author` are imported directly
   (`import { seo, author } from "@/content"`).
+- The about page reads both languages from `contentByLanguage`, so that its text
+  is in the HTML the server sends.
 
 | Section          | What it holds                                        |
 | ---------------- | ---------------------------------------------------- |
 | `home/`          | Landing page header, description, form labels        |
 | `event/`         | Event page greeting, form labels, export button      |
-| `about/`         | About page copy and the how-to-use steps             |
+| `about/`         | About page questions and the how-to-use steps        |
 | `notFound/`      | 404 page                                             |
 | `eventNotFound/` | Missing-event page                                   |
 | `global/`        | Buttons, settings, toasts, panel tabs, tips, updates |
