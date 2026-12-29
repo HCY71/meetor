@@ -24,6 +24,7 @@ import { useColorMode } from "@/components/ColorMode";
 import {
   displayTime,
   displayDay,
+  formatEventDate,
   getFullDateAndTime,
   adjustDatesToLocal,
   adjustDaysToLocal,
@@ -51,7 +52,7 @@ import { useEvent } from "@/context/EventContext";
 import { useTimezone } from "@/context/TimezoneContext";
 import { downloadObjectAsJson, downloadRowsAsCsv } from "@/lib/download";
 
-import { format, addMinutes } from "date-fns";
+import { addMinutes } from "date-fns";
 import { tz } from "@date-fns/tz";
 import { toast } from "react-hot-toast";
 
@@ -542,7 +543,7 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
       .map((cell) => {
         const date = localTimes.dates?.[cell.columnIndex];
         const day = date
-          ? `${format(date, "MM/dd")} ${displayDay(date, configs.lang)}`
+          ? `${formatEventDate(date, "MM/dd")} ${displayDay(date, configs.lang)}`
           : getFullDateAndTime(localTimes.days[cell.columnIndex], event.type, configs.lang);
         const start = localTimes.times[cell.rowIndex];
         const time = event.allDay
@@ -969,7 +970,7 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
             minW={{ base: "100px" }}
             alignContent="center"
           >
-            <Center>{format(date, "MM/dd")}</Center>
+            <Center>{formatEventDate(date, "MM/dd")}</Center>
             <Center>{displayDay(date, configs.lang)}</Center>
           </GridItem>
         ))
@@ -991,7 +992,7 @@ const TimeTable = ({ readOnly, user, onShowGroup }) => {
       )
       .map((cell) => {
         const dateOrDay = event.type === "dates"
-          ? { date: format(localTimes.dates[cell.columnIndex], "yyyy-MM-dd") }
+          ? { date: formatEventDate(localTimes.dates[cell.columnIndex], "yyyy-MM-dd") }
           : { day: getFullDateAndTime(localTimes.days[cell.columnIndex], "days", configs.lang) };
         const start = localTimes.times[cell.rowIndex];
         const available = groupTime[cell.id] ?? [];

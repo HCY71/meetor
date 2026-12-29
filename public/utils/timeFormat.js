@@ -8,6 +8,7 @@ import {
     subDays,
     setDay,
     getDay,
+    addHours,
     addMinutes,
     getMinutes,
     getHours
@@ -40,8 +41,14 @@ const displayTime = (value, usePM) => {
     return `${hour12}${minuteString}${ampm}`
 }
 
+// The database keeps an event's dates in UTC. Read in a timezone behind that, such as
+// any in the Americas, they would show the day before.
+const formatEventDate = (date, pattern, lang) => {
+    return format(date, pattern, { in: tz('UTC'), locale: lang === 'zh-tw' ? zhTW : null })
+}
+
 const displayDay = (date, lang) => {
-    return format(formatISO(date), 'eee', { locale: lang === 'zh-tw' ? zhTW : null })
+    return formatEventDate(date, 'eee', lang)
 }
 
 const checkWeekStart = (days, startFrom) => {
@@ -55,7 +62,7 @@ const getTimeDistance = (event, currentDate, lang) => {
 }
 
 const getFullDateAndTime = (date, type, lang) => {
-    if (type === 'dates') return format(date, 'yyyy-MM-dd')
+    if (type === 'dates') return formatEventDate(date, 'yyyy-MM-dd')
     else if (lang === 'zh-tw') return '週' + translateDay(date.toString().split('-')[ 0 ], lang)
     else return translateDay(date.toString().split('-')[ 0 ], lang)
 }
@@ -138,14 +145,16 @@ const getTimesFromRange = (range, isAllDay) => {
     )
 }
 const adjustDatesToLocal = (eventDates, dayChangeIndex, isRangeRearranged) => {
-    const adjustFn = dayChangeIndex === -1 ? subDays : addDays
+    // Hours instead of days, because a local day can be 23 or 25 hours long when
+    // daylight saving time starts or ends
+    const hoursToShift = dayChangeIndex === -1 ? -24 : 24
 
     const allDates = isRangeRearranged ?
         [
             ...eventDates.map(d => new Date(d).toISOString()),
-            ...eventDates.map(d => adjustFn(new Date(d), 1).toISOString())
+            ...eventDates.map(d => addHours(d, hoursToShift).toISOString())
         ] :
-        [ ...eventDates.map(d => adjustFn(new Date(d), 1).toISOString()) ]
+        [ ...eventDates.map(d => addHours(d, hoursToShift).toISOString()) ]
 
     const uniqueDates = [ ...new Set(allDates.sort((a, b) => new Date(a) - new Date(b))) ]
 
@@ -202,6 +211,7 @@ export {
     adjustDaysToLocal,
     combineDateAndTime,
     combineDaysAndTime,
+    formatEventDate,
     displayDay,
     checkWeekStart,
     getFullDateAndTime,

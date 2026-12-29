@@ -19,7 +19,7 @@ import { TagTemplate } from "./cells/Tabs"
 import { useFormikContext, Formik } from "formik"
 import { useSearchParams } from "next/navigation"
 
-import { compareAsc, formatISO } from "date-fns"
+import { compareAsc, format } from "date-fns"
 
 import { displayTime } from "@/public/utils/timeFormat"
 import { formData } from "@/lib/initialValues"
@@ -38,12 +38,9 @@ const Form = () => {
 
     const cleanupValues = (value) => {
         if (value.type === 'dates') {
-            // sort dates and remove duplicates
-            const datesAfterSort = [ ...new Set(value.dates.sort(compareAsc).map(d => formatISO(d))) ]
-
-            // manually remove the default timezone -> it's stupid but it works
-            const datesWithoutTimezone = datesAfterSort.map(date => (date.indexOf('+') !== -1) ? date.slice(0, date.indexOf('+')) : date)
-            value.dates = datesWithoutTimezone
+            // Saved without a timezone, so that the database keeps the picked day as it is
+            const datesAfterSort = value.dates.sort(compareAsc).map(d => format(d, "yyyy-MM-dd'T'00:00:00"))
+            value.dates = [ ...new Set(datesAfterSort) ]
             value.id = uid()
 
         } else {
