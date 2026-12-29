@@ -124,15 +124,20 @@ const getUTCOffsetDifference = (tzEvent, tzLocal) => {
 }
 const getLocalRange = (range, delta) => {
     let dayChangeIndex = 0
-    const localRange = range.map(r => (r + delta)).map(r => {
+    const localRange = range.map(r => (r + delta)).map((r, index) => {
         if (r < 0) dayChangeIndex = -1
         else if (r > 24) dayChangeIndex = 1
-        return r < 0 ? r + 24 : (r === 24 ? r : r % 24)
+
+        // Midnight is hour 0 of a day that starts there and hour 24 of one that ends there
+        const isEnd = index === 1
+        if (isEnd && r % 24 === 0) return 24
+        return r < 0 ? r + 24 : r % 24
     })
 
     const copyOfLocalRange = [ ...localRange ]
     localRange.sort((a, b) => a - b)
-    const isRangeRearranged = copyOfLocalRange[ 0 ] !== localRange[ 0 ]
+    // A full day starts and ends at the same local hour, which also spans two days
+    const isRangeRearranged = copyOfLocalRange[ 0 ] >= copyOfLocalRange[ 1 ]
 
     return { localRange, dayChangeIndex, isRangeRearranged }
 }
